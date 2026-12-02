@@ -689,7 +689,7 @@ Builds → Connect*, which installs the Cloudflare GitHub App (grant it this rep
 | Build command | `npm test` |
 | Deploy command | `npx wrangler deploy` (the default) |
 | Root directory | empty |
-| Builds for non-production branches | off — pull requests are tested by GitHub Actions instead |
+| Preview builds (Builds for non-production branches) | off — pull requests are tested by GitHub Actions instead |
 
 The Worker name in the dashboard must equal `name` in `wrangler.jsonc` (`renaissance-rodeo`) or the
 build fails. The Node version comes from `.node-version` (22), which the build image honours;
@@ -713,15 +713,26 @@ not in `main`, and the next push to `main` silently replaces it.
 ### Staging
 
 `staging.renaissance.rodeo` is a second Worker, **`renaissance-rodeo-staging`** (`env.staging` in
-`wrangler.jsonc`), where a branch is looked at and approved before it is merged and goes live
-(Cameron, 2026-10-24). Deploy it by hand from the branch under review:
+`wrangler.jsonc`), where a change is looked at and approved before it goes live (Cameron,
+2026-10-24). **Pushing to the `staging` branch deploys it** (Cameron, 2026-12-01): the staging Worker
+is connected to this repository with Workers Builds too, with its own settings (*Workers & Pages →
+`renaissance-rodeo-staging` → Settings → Builds*):
 
-```sh
-npx wrangler deploy --env staging
-```
+| Field | Value |
+|---|---|
+| Git repository | `SovereignTechnology/renaissance-rodeo` |
+| Branch (Branch control) | `staging` |
+| Build command | `npm test` |
+| Deploy command | `npx wrangler deploy --env staging` |
+| Preview builds | off |
 
-Workers Builds deploys only the top-level Worker, so nothing reaches staging by itself and nothing
-deployed to staging reaches production. The environment inherits `main`, `compatibility_date` and
+The way a change goes live: put it on `staging`, look at staging.renaissance.rodeo, then merge
+`staging` into `main` and push, which deploys production. Before starting new work, merge `main` into
+`staging` so the two do not drift. A hand deploy from any branch still works
+(`npx wrangler deploy --env staging`); the next push to `staging` replaces it.
+
+Staging and production are separate Workers with separate builds, so nothing deployed to staging
+reaches production until the same commits are on `main`. The environment inherits `main`, `compatibility_date` and
 `assets`; `vars` and `ratelimits` are set empty and no secret is ever put on it, so its signup form
 answers `503 unavailable` and can never write to the live listmonk list (the Turnstile widget does
 not list the staging hostname either). The tests hold it to its name, its one hostname and its empty
@@ -731,7 +742,7 @@ links point at production, so search engines treat staging as a copy.
 
 ### CI
 
-`.github/workflows/test.yml` runs `npm test` on every pull request and on pushes to `main`, on
+`.github/workflows/test.yml` runs `npm test` on every pull request and on pushes to `main` and `staging`, on
 GitHub Actions, with `contents: read` and no secrets. The actions are pinned to commit SHAs and the
 Node version comes from the same `.node-version`. It is the pull-request signal; the deploy gate is
 the Workers Builds build command above.
