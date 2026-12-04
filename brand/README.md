@@ -1,8 +1,10 @@
-# Brand sources
+# Brand sources (edition 1)
 
-Everything under `public/img/` and `public/favicon.ico` is DERIVED from this directory by
-`scripts/build-assets.sh` (`npm run assets`). Never edit the derived files; replace a source here
-under the SAME name, re-run the script, and commit both.
+These are the source files behind the edition 1 pictures that are still in `public/img/` (`og-en.png`, `logo.png`, the old
+partner and team pictures, ...). Edition 2's pictures are plain files in `public/img/`, `public/video/` and `public/icons/`
+and are not derived from anything here. `scripts/build-assets.sh` (which derived `public/img/` from this directory) was removed
+with the edition 1 pages (2026-12), so the derived files are now frozen: they stay only because shared links, cached social
+previews and past newsletters may still point at them. Nothing on the site uses them.
 
 | File | What | Origin |
 |---|---|---|

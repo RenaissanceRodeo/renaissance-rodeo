@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="%SELF%">
+<link rel="alternate" hreflang="en" href="https://renaissance.rodeo/">
+<link rel="alternate" hreflang="es" href="https://renaissance.rodeo/es/">
+<link rel="alternate" hreflang="x-default" href="https://renaissance.rodeo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="%SELF%">
+<meta property="og:locale" content="%OGLOCALE%">
+<meta property="og:locale:alternate" content="%OGLOCALEALT%">
+<meta property="og:site_name" content="Renaissance Rodeo">
+<meta property="og:image" content="https://renaissance.rodeo/img/share-%LANG%.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{title}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rodeo_sv">
+<meta name="theme-color" content="#0E1626">
+<script type="application/ld+json">%JSONLD%</script>
+<link rel="icon" href="%P%icons/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="%P%icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
+<link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
+<link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="%P%css/site.css?v=9">
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Renaissance Rodeo</a>
+    <nav aria-label="Sections">
+      <a href="#edition-2">{{nav_ed2}}</a>
+      <a href="#tickets">{{nav_tickets}}</a>
+      <a href="#getting-there">{{nav_there}}</a>
+      <a href="#edition-1">{{nav_ed1}}</a>
+      <a href="#faq">{{nav_partners}}</a>
+    </nav>
+    <a class="lang" href="%OTHERREL%" hreflang="{{lang_code}}" lang="{{lang_code}}">{{lang_other}}</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <picture><source media="(min-width: 761px)" srcset="%P%img/hero-wide-poster.jpg"><img class="poster" src="%P%img/hero-phone-poster.jpg" alt="" fetchpriority="high"></picture>
+    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="%P%video/hero-wide.mp4" data-phone="%P%video/hero-phone.mp4" hidden></video>
+    <div class="wrap">
+      <img class="logo" src="%P%img/rodeo-logo.png" alt="{{logo_alt}}">
+      <p class="eyebrow" style="color:#F0C987">{{hero_eyebrow}}</p>
+      <h1>{{hero_h1}}</h1>
+      <p class="sub">{{hero_sub}}</p>
+      <div class="chips"><span>{{chip_place}}</span><span>{{chip_gates}}</span><span>{{chip_family}}</span></div>
+      <div class="ctas"><a class="btn" href="#tickets">{{cta_list}}</a><a class="btn ghost" href="#edition-1">{{cta_watch}}</a></div>
+    </div>
+  </section>
+
+  <section class="forum" id="edition-2">
+    <div class="wrap">
+      <p class="eyebrow">{{f_eyebrow}}</p>
+      <h2>{{f_h2}}</h2>
+      <div class="grid">
+        <div>
+          <p class="lead" style="margin-top:0">{{f_p}}</p>
+          <ul class="facts">
+            <li><b>{{fact_when}}</b><span>{{fact_when_v}}</span></li>
+            <li><b>{{fact_entry}}</b><span>{{fact_entry_v}}</span></li>
+            <li><b>{{fact_where}}</b><span>{{fact_where_v}}</span></li>
+            <li><b>{{fact_wear}}</b><span>{{fact_wear_v}}</span></li>
+          </ul>
+        </div>
+        <div class="note">
+          <h3>{{pb_h3}}</h3>
+          <p>{{pb_p}}</p>
+          <p style="margin-top:12px"><a href="#tickets">{{pb_link}} →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="wrap">
+      <p class="eyebrow">{{d_eyebrow}}</p>
+      <h2>{{d_h2}}</h2>
+      <p class="lead">{{d_lead}}</p>
+      <div class="moments">
+        <article class="moment"><img src="%P%img/bull.jpg" alt="{{m_bull_alt}}" loading="lazy"><div><h3>{{m_bull}}</h3><p>{{m_bull_p}}</p></div></article>
+        <article class="moment"><img src="%P%img/fire-h.jpg" alt="{{m_fire_alt}}" loading="lazy"><div><h3>{{m_fire}}</h3><p>{{m_fire_p}}</p></div></article>
+        <article class="moment"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><div><h3>{{m_boats}}</h3><p>{{m_boats_p}}</p></div></article>
+        <article class="moment"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><div><h3>{{m_grill}}</h3><p>{{m_grill_p}}</p></div></article>
+        <article class="moment"><img src="%P%img/battle.jpg" alt="{{m_battle_alt}}" loading="lazy"><div><h3>{{m_battle}}</h3><p>{{m_battle_p}}</p></div></article>
+        <article class="moment"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><div><h3>{{m_works}}</h3><p>{{m_works_p}}</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets" id="tickets">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#F0C987">{{t_eyebrow}}</p>
+      <h2>{{t_h2}}</h2>
+      <p class="lead">{{t_lead}}</p>
+      <div class="grid">
+        <form class="signup" method="post" action="/api/subscribe" data-lang="%LANG%">
+          <label for="email">{{s_label}}</label>
+          <div class="row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@example.com">
+            <button class="btn" type="submit">{{s_button}}</button>
+          </div>
+          <p class="fine">{{s_fine}}</p>
+          <input class="hp" type="text" name="rr_ref" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAE_nBKxDHDJBj9OH" data-appearance="interaction-only" data-theme="dark" data-size="flexible" data-language="%LANG%" data-action="subscribe" data-error-callback="rrTurnstileError" data-timeout-callback="rrTurnstileTimeout" data-expired-callback="rrTurnstileExpired"></div>
+          <p class="msg" id="signup-msg" role="alert" aria-live="assertive"></p>
+          <noscript><p class="msg">{{s_nojs}}</p></noscript>
+        </form>
+        <p class="success" id="signup-ok" role="status" tabindex="-1" hidden>{{s_ok}}</p>
+        <div>
+          <h3>{{t_h3}}</h3>
+          <ul>
+            <li>{{t_1}}</li>
+            <li>{{t_2}}</li>
+            <li>{{t_3}}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recap" id="edition-1">
+    <div class="wrap">
+      <p class="eyebrow">{{r_eyebrow}}</p>
+      <h2>{{r_h2}}</h2>
+      <div class="grid">
+        <div>
+          <video controls playsinline preload="none" poster="%P%img/reel-poster.jpg" aria-label="{{r_video_label}}"><source src="%P%video/reel.mp4" type="video/mp4"></video>
+          <p class="cap">{{r_cap}}</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="num">860+</span><span class="what">{{st_guests}}</span><span class="note">{{st_guests_n}}</span></div>
+          <div class="stat"><span class="num">600</span><span class="what">{{st_locals}}</span><span class="note">{{st_locals_n}}</span></div>
+          <div class="stat"><span class="num">31k</span><span class="what">{{st_views}}</span><span class="note">{{st_views_n}}</span></div>
+          <div class="stat"><span class="num">13</span><span class="what">{{st_partners}}</span><span class="note">{{st_partners_n}}</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <img src="%P%img/aerial.jpg" alt="{{ph_aerial}}" loading="lazy">
+        <img src="%P%img/helicopter.jpg" alt="{{ph_heli}}" loading="lazy">
+        <img src="%P%img/vip-tent.jpg" alt="{{ph_tent}}" loading="lazy">
+        <img src="%P%img/truck.jpg" alt="{{ph_truck}}" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="there" id="getting-there">
+    <div class="wrap">
+      <p class="eyebrow">{{g_eyebrow}}</p>
+      <h2>{{g_h2}}</h2>
+      <p class="lead">{{g_lead}}</p>
+      <div class="grid">
+        <div class="way"><h3>{{g_car}}</h3><p>{{g_car_p}}</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%VENUE%" rel="noopener">{{g_maps}}</a><a href="https://waze.com/ul?q=%VENUE%&amp;navigate=yes" rel="noopener">{{g_waze}}</a></div></div>
+        <div class="way"><h3>{{g_shuttle}}</h3><p>{{g_shuttle_p}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">{{q_eyebrow}}</p>
+      <h2>{{q_h2}}</h2>
+      <div class="qs">
+        <details open><summary>{{q1}}</summary><p>{{a1}}</p></details>
+        <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+        <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+        <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+        <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+        <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" id="partners">
+    <div class="wrap">
+      <p class="eyebrow">{{p_eyebrow}}</p>
+      <h2>{{p_h2}}</h2>
+      <div class="logos">
+<!--LOGOS-->
+      </div>
+      <div class="become"><p>{{p_become}}<br><a class="mail" href="mailto:sponsors@renaissance.rodeo">{{p_mail}}</a></p><a class="btn" href="mailto:sponsors@renaissance.rodeo">{{p_write}}</a></div>
+    </div>
+  </section>
+
+  <section class="team" id="about">
+    <div class="wrap">
+      <p class="eyebrow">{{a_eyebrow}}</p>
+      <h2>{{a_h2}}</h2>
+      <p class="lead">{{a_lead}}</p>
+      <div class="grid">
+<!--TEAM-->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Renaissance Rodeo</b> · {{ft_place}}<br>{{ft_q}} <a href="mailto:hello@renaissance.rodeo">hello@renaissance.rodeo</a> · {{ft_sp}} <a href="mailto:sponsors@renaissance.rodeo">sponsors@renaissance.rodeo</a></p>
+    <p><a href="https://x.com/rodeo_sv" rel="noopener">X @rodeo_sv</a> · <a href="https://www.instagram.com/rodeo_sv" rel="noopener">Instagram @rodeo_sv</a> · <a href="%OTHERREL%" lang="{{lang_code}}">{{lang_other}}</a></p>
+    <p style="flex-basis:100%;color:#8F9BB2;font-size:.85rem">{{ft_credits}}</p>
+  </div>
+</footer>
+
+<script type="application/json" id="signup-i18n">%I18N%</script>
+<script src="%P%js/site.js?v=2" defer></script>
+<script src="/signup.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+</body>
+</html>

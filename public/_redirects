@@ -1,31 +1,56 @@
-# The team page became the About page on 2026-10-24 (README, "The about page"). Old links,
-# including the ones already shared, land on its team section.
-/team /about#team 301
-/team/ /about#team 301
-/team.html /about#team 301
-/es/team /es/about#team 301
-/es/team/ /es/about#team 301
-/es/team.html /es/about#team 301
+# The edition 1 pages became sections of the one-page edition 2 site (2026-12). Every old address, including
+# the ones already shared, lands on its section: English on /, Spanish on /es/. Each line goes straight to
+# the final page (no redirect chains); site/check.py refuses a source listed twice, a destination that
+# redirects again, and an anchor that has no section.
 
-# The Location page (2026-11-08, README, "The location page"). The other names people may type or share
-# land on it: English words on the English page, Spanish words on the Spanish one.
-/getting-there /location 301
-/getting-there/ /location 301
-/directions /location 301
-/directions/ /location 301
-/venue /location 301
-/venue/ /location 301
-/ubicacion /es/location 301
-/ubicacion/ /es/location 301
-/como-llegar /es/location 301
-/como-llegar/ /es/location 301
-/es/getting-there /es/location 301
-/es/getting-there/ /es/location 301
-/es/directions /es/location 301
-/es/directions/ /es/location 301
-/es/venue /es/location 301
-/es/venue/ /es/location 301
-/es/ubicacion /es/location 301
-/es/ubicacion/ /es/location 301
-/es/como-llegar /es/location 301
-/es/como-llegar/ /es/location 301
+/about /#about 301
+/about/ /#about 301
+/about.html /#about 301
+/team /#about 301
+/team/ /#about 301
+/team.html /#about 301
+/tickets /#tickets 301
+/tickets/ /#tickets 301
+/tickets.html /#tickets 301
+/location /#getting-there 301
+/location/ /#getting-there 301
+/location.html /#getting-there 301
+/getting-there /#getting-there 301
+/getting-there/ /#getting-there 301
+/directions /#getting-there 301
+/directions/ /#getting-there 301
+/venue /#getting-there 301
+/venue/ /#getting-there 301
+/sponsors /#partners 301
+/sponsors/ /#partners 301
+/sponsors.html /#partners 301
+
+/es/about /es/#about 301
+/es/about/ /es/#about 301
+/es/about.html /es/#about 301
+/es/team /es/#about 301
+/es/team/ /es/#about 301
+/es/team.html /es/#about 301
+/es/tickets /es/#tickets 301
+/es/tickets/ /es/#tickets 301
+/es/tickets.html /es/#tickets 301
+/es/location /es/#getting-there 301
+/es/location/ /es/#getting-there 301
+/es/location.html /es/#getting-there 301
+/es/getting-there /es/#getting-there 301
+/es/getting-there/ /es/#getting-there 301
+/es/directions /es/#getting-there 301
+/es/directions/ /es/#getting-there 301
+/es/venue /es/#getting-there 301
+/es/venue/ /es/#getting-there 301
+/ubicacion /es/#getting-there 301
+/ubicacion/ /es/#getting-there 301
+/como-llegar /es/#getting-there 301
+/como-llegar/ /es/#getting-there 301
+/es/ubicacion /es/#getting-there 301
+/es/ubicacion/ /es/#getting-there 301
+/es/como-llegar /es/#getting-there 301
+/es/como-llegar/ /es/#getting-there 301
+/es/sponsors /es/#partners 301
+/es/sponsors/ /es/#partners 301
+/es/sponsors.html /es/#partners 301
