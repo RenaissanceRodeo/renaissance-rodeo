@@ -184,6 +184,21 @@ def lint(public_dir, generated):
             form = forms[0]
             if form.get('action') != '/api/subscribe' or form.get('method', '').lower() != 'post':
                 problems.append(f'{where}: the signup form must POST to /api/subscribe')
+        # public/signup.js looks elements up by id and quits quietly when one is missing (the form then submits as a
+        # plain page and the visitor lands on raw JSON): every id it asks for must be on the page.
+        signup_js = os.path.join(public_dir, 'signup.js')
+        if os.path.isfile(signup_js):
+            for wanted in sorted(set(re.findall(r"getElementById\('([^']+)'\)", open(signup_js, encoding='utf-8').read()))):
+                if wanted not in ids:
+                    problems.append(f'{where}: public/signup.js needs an element with id "{wanted}" and the page has none')
+        ok_boxes = [a for t, a in page.tags if a.get('id') == 'signup-ok']
+        if ok_boxes and 'hidden' not in ok_boxes[0]:
+            problems.append(f'{where}: #signup-ok must start hidden (signup.js shows it after a successful signup)')
+        form_inputs = [a for t, a in page.tags if t == 'input']
+        if not any(a.get('type') == 'email' for a in form_inputs):
+            problems.append(f'{where}: the signup form has no input[type=email]')
+        if not any(t == 'button' and a.get('type') == 'submit' for t, a in page.tags):
+            problems.append(f'{where}: the signup form has no button[type=submit]')
         names = [a.get('name') for t, a in page.tags if t == 'input']
         if 'email' not in names:
             problems.append(f'{where}: the signup form has no email input')

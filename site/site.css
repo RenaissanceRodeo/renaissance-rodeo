@@ -94,6 +94,7 @@ section { padding: clamp(56px, 8vw, 104px) 0; }
 .signup input[type=email] { flex: 1 1 220px; font: inherit; font-size: 16px; padding: 12px; border-radius: 3px; border: 1px solid #8090AC; min-height: 48px; }
 .signup .fine { color: #AEB9CC; font-size: .9rem; margin-top: 8px; }
 .signup .msg { margin-top: 10px; color: #F0C987; min-height: 1.2em; }
+.success { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 22px; color: #F0C987; font-weight: 600; }
 .signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 820px) { .tickets .grid { grid-template-columns: minmax(0, 1fr); } }
 

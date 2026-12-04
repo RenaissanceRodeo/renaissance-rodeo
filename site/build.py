@@ -71,6 +71,7 @@ S = {
  's_label': ('Email', 'Correo electrónico'), 's_button': ('Join the list', 'Unirme a la lista'),
  's_fine': ('No spam. Unsubscribe any time.', 'Sin spam. Puedes darte de baja cuando quieras.'),
  's_nojs': ('Signing up needs JavaScript: the spam check runs in your browser. Enable it and reload.', 'Para suscribirte se necesita JavaScript: la verificación anti-spam corre en tu navegador. Actívalo y recarga.'),
+ 's_ok': ("You're on the list. We'll write when there's news.", '¡Ya estás en la lista! Te escribiremos cuando haya novedades.'),
  'q_eyebrow': ('Questions', 'Preguntas frecuentes'), 'q_h2': ('Good to know.', 'Lo que todos preguntan.'),
  'q1': ('How much does it cost?', '¿Cuánto cuesta?'), 'a1': ('Tickets go on sale soon. Join the list and you hear the prices first.', 'Las entradas salen a la venta pronto. Únete a la lista y conoce los precios antes que nadie.'),
  'q2': ('When and where?', '¿Cuándo y dónde?'), 'a2': ('Sunday 31 January 2027, gates at 2 PM, into the night. In Apulo, on the shore of Lake Ilopango, about 30 minutes from San Salvador.', 'Domingo 31 de enero de 2027, desde las 2 de la tarde hasta la noche. En Apulo, a la orilla del Lago de Ilopango, a unos 30 minutos de San Salvador.'),
