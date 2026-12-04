@@ -1,0 +1,12 @@
+{
+          "sending": "Enviando…",
+          "invalid": "Ese correo electrónico no parece válido. Revíselo e intente de nuevo.",
+          "challenge_pending": "Complete primero la verificación antispam e intente de nuevo. Si no aparece, recargue la página.",
+          "challenge_failed": "No se superó la verificación antispam. Intente de nuevo.",
+          "rate_limited": "Demasiados intentos. Espere un minuto e intente de nuevo.",
+          "bad_origin": "La solicitud fue bloqueada. Recargue la página e intente de nuevo.",
+          "unavailable": "El registro no está disponible por el momento. Intente de nuevo en unos minutos.",
+          "server_error": "Algo salió mal de nuestro lado. Intente de nuevo en un momento.",
+          "network": "Sin conexión. Revise su red e intente de nuevo.",
+          "success_confirm": "Ya casi: revise su bandeja de entrada y confirme su correo electrónico."
+        }

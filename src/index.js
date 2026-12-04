@@ -3,6 +3,7 @@
  *
  *   POST /api/subscribe   same-origin -> rate limit -> size cap -> honeypot
  *                         -> Turnstile -> email -> listmonk -> {ok}
+ *   *.mp4                 the video from public/, with the byte ranges Safari needs (src/range.js)
  *   everything else       the static assets in public/ (404.html for misses)
  *
  * Rules this file exists to enforce:
@@ -23,6 +24,8 @@
  * is in each campaign. The list is single opt-in (Cameron, 2026-10-11): no
  * confirmation mail, an address added here receives the next campaign.
  */
+
+import { serveWithRanges } from './range.js';
 
 const SECURITY_HEADERS = {
   // HSTS is per-host, so every page already carries it via public/_headers;
@@ -480,7 +483,9 @@ export default {
       console.error('ASSETS binding is missing');
       return json({ ok: false, error: 'server_error' }, 500);
     }
-    const asset = await env.ASSETS.fetch(request);
+    // The static layer ignores Range headers, and Safari will not play a <video> without them, so
+    // .mp4 requests (sent here first by assets.run_worker_first) go through the range handler.
+    const asset = /\.mp4$/i.test(url.pathname) ? await serveWithRanges(request, env) : await env.ASSETS.fetch(request);
     const response = new Response(asset.body, asset);
     for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
       response.headers.set(key, value);

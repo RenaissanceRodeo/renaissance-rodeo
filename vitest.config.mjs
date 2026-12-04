@@ -16,6 +16,18 @@ const cspFromHeaders =
     .find((line) => line.startsWith('Content-Security-Policy:'))
     ?.replace(/^Content-Security-Policy:\s*/, '') ?? '';
 
+// The staging hostname's noindex rule in public/_headers: the line after the host line must say so.
+const stagingNoindex = /^https:\/\/staging\.renaissance\.rodeo\/\*\s*\n\s+X-Robots-Tag:\s*noindex/m.test(headersFile);
+
+// public/_redirects is read the same way: the asset layer applies it before any Worker code, so the
+// tests check the file itself (the old addresses and where they must land).
+const redirects = fs
+  .readFileSync(path.join(import.meta.dirname, 'public', '_redirects'), 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith('#'))
+  .map((line) => line.split(/\s+/));
+
 // The same trick for wrangler.jsonc, so the suite can refuse a config that
 // would deploy DEV_MODE or a secret as a var, a malformed list id, or routes
 // without workers_dev turned off. The pool seeds `env` from `vars` and every
@@ -60,6 +72,8 @@ export default defineConfig({
         // per test. Everything below is a string, parsed on the test side.
         bindings: {
           TEST_HEADERS_CSP: cspFromHeaders,
+          TEST_REDIRECTS: JSON.stringify(redirects),
+          TEST_STAGING_NOINDEX: String(stagingNoindex),
           TEST_WRANGLER_VAR_KEYS: JSON.stringify(Object.keys(wranglerVars)),
           // The listmonk list id as configured (null when absent), kept
           // with its JSON type so a bare number is caught. Public

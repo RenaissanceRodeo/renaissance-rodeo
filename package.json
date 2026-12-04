@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "wrangler dev --ip 0.0.0.0 --port 8788",
     "deploy": "wrangler deploy",
-    "test": "vitest run",
+    "build": "python3 site/build.py",
+    "test": "python3 site/build.py --check && node --test test/range.node.mjs && vitest run",
     "test:watch": "vitest",
-    "assets": "bash scripts/build-assets.sh",
     "secrets": "wrangler secret list"
   },
   "devDependencies": {

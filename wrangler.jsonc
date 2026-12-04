@@ -5,12 +5,15 @@
   "compatibility_date": "2026-09-20",
   "account_id": "a3d83edc63133112a8dccfbdc15331de",
 
-  // Static page + one API route in one Worker. Requests fall through to ASSETS
-  // unless they match /api/subscribe — see src/index.js.
+  // Static pages + one API route in one Worker. Requests fall through to ASSETS
+  // unless they match /api/subscribe (or are video) — see src/index.js.
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // The static layer ignores Range headers and Safari will not play a <video> without them, so .mp4
+    // requests reach the Worker first (src/range.js). Every other file is answered without running it.
+    "run_worker_first": ["/*.mp4"]
   },
 
   // Per-IP throttle on the signup endpoint. `period` only accepts 10 or 60.
