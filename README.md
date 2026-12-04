@@ -11,7 +11,7 @@ so the home and tickets pages collect email addresses: a form
 gated by Cloudflare Turnstile whose submissions go straight into a listmonk list. There is
 no database, no build step and no server beyond one Cloudflare Worker that serves the static files
 and answers a single API route. Live at <https://renaissance.rodeo>. The canonical source is on
-Nostr (see *Source history*); GitHub `SovereignTechnology/renaissance-rodeo` (public) is the deploy
+Nostr (see *Source history*); GitHub `RenaissanceRodeo/renaissance-rodeo` (public) is the deploy
 mirror, and pushing to its `main` deploys the site.
 
 ## Requests
@@ -684,7 +684,7 @@ Builds → Connect*, which installs the Cloudflare GitHub App (grant it this rep
 
 | Field | Value |
 |---|---|
-| Git repository | `SovereignTechnology/renaissance-rodeo` (was `sovITxyz/…` before the account rename) |
+| Git repository | `RenaissanceRodeo/renaissance-rodeo` (was `sovITxyz/…` before the account rename, then `SovereignTechnology/…`) |
 | Branch | `main` |
 | Build command | `npm test` |
 | Deploy command | `npx wrangler deploy` (the default) |
@@ -720,7 +720,7 @@ is connected to this repository with Workers Builds too, with its own settings (
 
 | Field | Value |
 |---|---|
-| Git repository | `SovereignTechnology/renaissance-rodeo` |
+| Git repository | `RenaissanceRodeo/renaissance-rodeo` |
 | Branch (Branch control) | `staging` |
 | Build command | `npm test` |
 | Deploy command | `npx wrangler deploy --env staging` |
@@ -929,8 +929,8 @@ catch-all.
 - `2026-09-21` — old Worker `bitcoin-rodeo` and its D1 `rodeo-list` (0 subscribers) deleted. There
   is no second Worker to fall back to any more: roll back with `npx wrangler rollback` to an earlier
   version of `renaissance-rodeo`.
-- **Pending:** delete the old private GitHub repository `SovereignTechnology/bitcoin-rodeo` (needs a
-  `gh` token with the `delete_repo` scope). A local checkout keeps its full history.
+- `2026-12-03` — GitHub repositories moved to the `RenaissanceRodeo` organization; the obsolete
+  private `bitcoin-rodeo` repository was archived in place, and a local checkout keeps its full history.
 
 ## Still browser-only
 

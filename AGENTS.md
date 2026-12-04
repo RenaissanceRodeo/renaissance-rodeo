@@ -3,11 +3,11 @@
 This repository is **https://renaissance.rodeo**, the live, bilingual event site, served by one
 Cloudflare Worker (`renaissance-rodeo`). README.md is the full manual; this page is what you need to
 change things safely. The partner and sponsor pages (partners.renaissance.rodeo) are a different
-repository, `SovereignTechnology/renaissance-rodeo-partners`.
+repository, `RenaissanceRodeo/renaissance-rodeo-partners`.
 
 ## Pushing to `main` puts it live
 
-- Work on GitHub (`SovereignTechnology/renaissance-rodeo`). Every push to `main` is deployed by
+- Work on GitHub (`RenaissanceRodeo/renaissance-rodeo`). Every push to `main` is deployed by
   **Cloudflare Workers Builds**: Cloudflare runs `npm test`, and if it passes, `npx wrangler deploy`.
   The site changes about a minute later. No server, no upload, no Cloudflare login needed.
 - **A failing test stops the deploy.** Run `npm ci && npm test` before every push (Node 22).
