@@ -73,6 +73,7 @@ export default defineConfig({
         bindings: {
           TEST_HEADERS_CSP: cspFromHeaders,
           TEST_REDIRECTS: JSON.stringify(redirects),
+          TEST_WRANGLER_RUN_WORKER_FIRST: JSON.stringify(wranglerConfig.assets?.run_worker_first ?? null),
           TEST_STAGING_NOINDEX: String(stagingNoindex),
           TEST_WRANGLER_VAR_KEYS: JSON.stringify(Object.keys(wranglerVars)),
           // The listmonk list id as configured (null when absent), kept

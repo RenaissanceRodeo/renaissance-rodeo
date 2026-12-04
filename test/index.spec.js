@@ -184,6 +184,16 @@ describe('wrangler.jsonc guard', () => {
     expect(staging.ratelimits).toBe(0);
   });
 
+  it('sends /api/* and video to the Worker first, or signups never reach it', () => {
+    // With run_worker_first set to an array, a POST that matches no listed pattern is answered 405 by the
+    // static layer. The unit tests call the Worker directly, so only this reading of the config can notice.
+    expect(typeof env.TEST_WRANGLER_RUN_WORKER_FIRST).toBe('string');
+    const patterns = JSON.parse(env.TEST_WRANGLER_RUN_WORKER_FIRST);
+    expect(Array.isArray(patterns), 'assets.run_worker_first must be an array of patterns').toBe(true);
+    expect(patterns).toContain('/api/*');
+    expect(patterns).toContain('/*.mp4');
+  });
+
   it('turns workers_dev off once routes are set', () => {
     const routes = Number(env.TEST_WRANGLER_ROUTES_COUNT);
     expect(Number.isInteger(routes)).toBe(true);

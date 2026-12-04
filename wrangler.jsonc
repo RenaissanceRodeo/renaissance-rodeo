@@ -11,9 +11,11 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // The static layer ignores Range headers and Safari will not play a <video> without them, so .mp4
-    // requests reach the Worker first (src/range.js). Every other file is answered without running it.
-    "run_worker_first": ["/*.mp4"]
+    // These reach the Worker first. /api/* MUST be listed: with this array set, a POST to /api/subscribe
+    // that is not listed is answered 405 by the static layer and never reaches the Worker (seen on staging
+    // 2026-12-04). .mp4: the static layer ignores Range headers and Safari will not play a <video> without
+    // them (src/range.js). Every other file is answered without running any code.
+    "run_worker_first": ["/api/*", "/*.mp4"]
   },
 
   // Per-IP throttle on the signup endpoint. `period` only accepts 10 or 60.
