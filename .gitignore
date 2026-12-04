@@ -22,3 +22,7 @@ exports/
 # os / editor
 .DS_Store
 *.swp
+
+# python bytecode from the site build
+__pycache__/
+*.pyc
