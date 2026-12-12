@@ -25,7 +25,7 @@ S = {
  'desc': ('A Salvadoran rodeo in Apulo, Lake Ilopango, on Sunday 31 January 2027, the day after Plan ₿ Forum. Bull riding, the fire ring, a farmers market, cumbia and barbecue.',
           'Rodeo salvadoreño en Apulo, Lago de Ilopango, el domingo 31 de enero de 2027. Monta de toros, jaripeo, anillo de fuego, mercado de productores, cumbia y parrilla. Plan familiar de domingo.'),
  'skip': ('Skip to content', 'Saltar al contenido'),
- 'nav_ed2': ('The event', 'El evento'), 'nav_tickets': ('Tickets', 'Entradas'), 'nav_there': ('Getting there', 'Cómo llegar'),
+ 'nav_ed2': ('The event', 'El evento'), 'nav_day': ('The day', 'El día'), 'nav_faq': ('Questions', 'Preguntas'), 'nav_tickets': ('Tickets', 'Entradas'), 'nav_there': ('Getting there', 'Cómo llegar'),
  'nav_ed1': ('Photos', 'Fotos'), 'nav_partners': ('Questions', 'Preguntas'),
  'lang_other': ('Español', 'English'), 'lang_code': ('es', 'en'),
  'hero_eyebrow': ('Edition 2 · With Plan ₿ Forum', 'Edición 2 · Con Plan ₿ Forum'),
@@ -35,6 +35,11 @@ S = {
  'chip_family': ('Family day', 'Plan familiar'), 'chip_place': ('Apulo, Lake Ilopango', 'Apulo, Lago de Ilopango'),
  'chip_gates': ('Gates at 2 PM', 'Entrada desde las 2 p. m.'),
  'cta_list': ('Get tickets first', 'Avísame de las entradas'), 'cta_watch': ('Watch edition 1', 'Mira la edición 1'),
+ 'd_swipe': ('Swipe for more →', 'Desliza para ver más →'),
+ 't_pb': ('Coming from Plan ₿ Forum? Entry for pass holders and shuttles from the forum are announced with the tickets.', '¿Vienes de Plan ₿ Forum? El acceso con pase y los shuttles desde el foro se anuncian con las entradas.'),
+ 'q7': ('Is there VIP?', '¿Hay zona VIP?'), 'a7': ('Yes, with limited places: the grill all night, the bars and the edition\'s cowboy hat. Prices come with the tickets.', 'Sí, con lugares limitados: la parrilla toda la noche, los bares y el sombrero vaquero de la edición. Los precios vienen con las entradas.'),
+ 'soc_x': ('Renaissance Rodeo on X', 'Renaissance Rodeo en X'), 'soc_ig': ('Renaissance Rodeo on Instagram', 'Renaissance Rodeo en Instagram'),
+ 'ft_made': ('Made in El Salvador by', 'Hecho en El Salvador por'), 'ft_and': ('and', 'y'), 'tm_close': ('Close', 'Cerrar'),
  'logo_alt': ('Renaissance Rodeo', 'Renaissance Rodeo'),
  'f_eyebrow': ('The event', 'El evento'),
  'f_h2': ('This time, the whole forum comes.', 'Salvadoreños y visitantes de todo el mundo, en las mismas gradas.'),
@@ -63,7 +68,7 @@ S = {
  'm_works': ('Fireworks and cumbia', 'Fuegos artificiales y cumbia'), 'm_works_p': ('The finale over the arena, then music into the night.', 'El cierre sobre la arena y música hasta la noche.'),
  'm_works_alt': ('Fireworks over the arena stage, riders in silhouette', 'Fuegos artificiales sobre el escenario, jinetes en silueta'),
  't_eyebrow': ('Tickets', 'Entradas'), 't_h2': ('Tickets go on sale soon.', 'Las entradas salen pronto.'),
- 't_lead': ('Join the list and you get the prices and the ticket link first, before they go public.', 'Únete a la lista y recibe los precios y el enlace de entradas antes que nadie.'),
+ 't_lead': ('Prices and the ticket link go to the list first.', 'Los precios y el enlace de entradas llegan primero a la lista.'),
  't_h3': ('What to know', 'Lo que hay que saber'),
  't_1': ('Tickets are paid in bitcoin. First time? There is help at the gate.', 'Las entradas se pagan en bitcoin. ¿Primera vez? Te ayudamos en la entrada.'),
  't_2': ('VIP places are limited: the grill, the bars and the branded cowboy hat.', 'Los lugares VIP son limitados: la parrilla, los bares y el sombrero vaquero de la edición.'),
@@ -73,16 +78,15 @@ S = {
  's_nojs': ('Signing up needs JavaScript: the spam check runs in your browser. Enable it and reload.', 'Para suscribirte se necesita JavaScript: la verificación anti-spam corre en tu navegador. Actívalo y recarga.'),
  's_ok': ("You're on the list. We'll write when there's news.", '¡Ya estás en la lista! Te escribiremos cuando haya novedades.'),
  'q_eyebrow': ('Questions', 'Preguntas frecuentes'), 'q_h2': ('Good to know.', 'Lo que todos preguntan.'),
- 'q1': ('How much does it cost?', '¿Cuánto cuesta?'), 'a1': ('Tickets go on sale soon. Join the list and you hear the prices first.', 'Las entradas salen a la venta pronto. Únete a la lista y conoce los precios antes que nadie.'),
+ 'q1': ('How much does it cost?', '¿Cuánto cuesta?'), 'a1': ('Prices are announced with the tickets, first to the list.', 'Los precios se anuncian con las entradas, primero a la lista.'),
  'q2': ('When and where?', '¿Cuándo y dónde?'), 'a2': ('Sunday 31 January 2027, gates at 2 PM, into the night. In Apulo, on the shore of Lake Ilopango, about 30 minutes from San Salvador.', 'Domingo 31 de enero de 2027, desde las 2 de la tarde hasta la noche. En Apulo, a la orilla del Lago de Ilopango, a unos 30 minutos de San Salvador.'),
  'q3': ('Can I bring my kids?', '¿Puedo llevar a mis hijos?'), 'a3': ("Yes. It's a family day.", 'Sí. Es un plan para toda la familia.'),
  'q4': ('How do I pay?', '¿Cómo se paga?'), 'a4': ("Tickets are paid in bitcoin. Never used it? There's help at the gate and it takes a minute.", 'Las entradas se pagan en bitcoin. ¿Nunca lo has usado? Te ayudamos en la entrada y toma un minuto.'),
- 'q5': ('How do I get there?', '¿Cómo llego?'), 'a5': ('By car to Apulo (parking details come with the tickets), or on the shuttles from San Salvador.', 'En carro hasta Apulo (los detalles de parqueo vienen con las entradas), o en los shuttles desde San Salvador.'),
+ 'q5': ('How do I get there?', '¿Cómo llego?'), 'a5': ('By car straight to Apulo: parking details come with the tickets. Shuttles from San Salvador and Plan ₿ Forum to the lake and back are being arranged; times and pick-up points come with the tickets too.', 'En carro directo a Apulo: los detalles de parqueo vienen con las entradas. Se están organizando shuttles desde San Salvador y Plan ₿ Forum al lago y de regreso; horarios y puntos de salida también vienen con las entradas.'),
  'q6': ('What should I wear?', '¿Qué me pongo?'), 'a6': ("Boots, jeans and a hat for the rodeo, and swimwear if you want a dip in the lake. January is dry season, so bring sunscreen.", 'Botas, jeans y sombrero para el rodeo, y traje de baño si quieres darte un chapuzón en el lago. Enero es época seca: trae bloqueador.'),
- 'r_eyebrow': ('Photos · Edition 1, 13 November 2026', 'Fotos · Edición 1, 13 de noviembre de 2026'), 'r_h2': ('The first one filled the stands.', 'La primera llenó las gradas.'),
- 'r_cap': ('Edition 1 in 40 seconds. Sound on for the crowd and the cumbia.', 'La edición 1 en 40 segundos. Con sonido, por el público y la cumbia.'),
- 'r_video_label': ('Edition 1 in 40 seconds: the arena from the drone at golden hour, the VIP grill, the fire ring, riders praying, bull riding, full stands at night, the fireworks and the women\'s battle',
-                   'La edición 1 en 40 segundos: la arena desde el dron en la hora dorada, la parrilla VIP, el anillo de fuego, jinetes orando, monta de toros, gradas llenas de noche, los fuegos artificiales y la batalla de mujeres'),
+ 'r_eyebrow': ('Edition 1 · 13 November 2026', 'Edición 1 · 13 de noviembre de 2026'), 'r_h2': ('The first one filled the stands.', 'La primera llenó las gradas.'),
+ 'r_cap': ('Edition 1 in 30 seconds. Sound on for Gearhead, Kevin MacLeod (CC BY 4.0).', 'La edición 1 en 30 segundos. Con sonido: Gearhead, Kevin MacLeod (CC BY 4.0).'),
+ 'r_video_label': ('Edition 1 in 30 seconds: a bull out of the chute, the arena by the lake at sunset from the drone, full stands, the helicopter, the grill, a horse rider, a rider praying, the fire ring, bull riding, the women\'s battle and the fireworks', 'La edición 1 en 30 segundos: un toro saliendo del cajón, la arena junto al lago al atardecer desde el dron, las gradas llenas, el helicóptero, la parrilla, un jinete a caballo, un jinete rezando, el anillo de fuego, la monta de toros, la batalla de mujeres y los fuegos artificiales'),
  'st_guests': ('guests', 'asistentes'), 'st_guests_n': ('counted at the gate', 'contados en la entrada'),
  'st_locals': ('Salvadorans', 'salvadoreños'), 'st_locals_n': ('families and ranchers', 'familias y ganaderos'),
  'st_views': ('views on X', 'vistas en X'), 'st_views_n': ('in twelve days, mostly from guests', 'en doce días, en su mayoría de asistentes'),
@@ -99,16 +103,16 @@ S = {
  'g_shuttle_p': ('Shuttles from San Salvador to the lake and back are being arranged. Times and pick-up points come with the tickets.',
                  'Se están organizando shuttles desde San Salvador al lago y de regreso. Horarios y puntos de salida se anuncian con las entradas.'),
  'g_maps': ('Google Maps', 'Google Maps'), 'g_waze': ('Waze', 'Waze'),
- 'p_eyebrow': ('Partners', 'Aliados'), 'p_h2': ('Thirteen partners backed the first one.', 'Trece aliados apoyaron la primera.'),
- 'p_become': ('Want your name on edition 2? Every package is exclusive: one brand per moment.', '¿Quieren su nombre en la edición 2? Cada paquete es exclusivo: una marca por momento.'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
+ 'p_eyebrow': ('Partners', 'Aliados'), 'p_h2': ('Partners of the first edition.', 'Aliados de la primera edición.'),
+ 'p_become': ('Want your brand on edition 2? One brand per moment:', '¿Quieren su marca en la edición 2? Una marca por momento:'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
  'p_write': ('Write to us', 'Escríbannos'),
  'a_eyebrow': ('Who we are', 'Quiénes somos'), 'a_h2': ('Built by ranchers and Bitcoiners in El Salvador.', 'Hecho por ganaderos y bitcoiners en El Salvador.'),
  'a_lead': ("El Salvador is in the middle of a renaissance. The rodeo celebrates the men and women behind the country's cowboy culture, and brings locals and visitors together around it.",
             'El Salvador vive un renacimiento. El rodeo celebra a los hombres y mujeres detrás de la cultura vaquera del país, y reúne a locales y visitantes alrededor de ella.'),
- 'tm_james_r': ('Founder and director', 'Fundador y director'), 'tm_james_p': ('Australian rancher in El Salvador, co-founder of Beef Back Better and the Bitcoin Farmers Market.', 'Ganadero australiano en El Salvador, cofundador de Beef Back Better y del Bitcoin Farmers Market.'),
+ 'tm_james_r': ('Founder and director', 'Fundador y director'), 'tm_james_p': ('Rancher in El Salvador, co-founder of Beef Back Better and the Bitcoin Farmers Market.', 'Ganadero en El Salvador, cofundador de Beef Back Better y del Bitcoin Farmers Market.'),
  'tm_francis_r': ('Partnerships and digital', 'Alianzas y digital'),
- 'tm_francis_p': ('Portuguese engineer behind Chain Duel, the Lightning game. Runs partnerships, sponsors and this website.',
-                  'Ingeniero portugués detrás de Chain Duel, el juego de Lightning. Lleva las alianzas, los patrocinios y este sitio.'),
+ 'tm_francis_p': ('Engineer behind Chain Duel, the Lightning game. Runs partnerships, sponsors and this website.',
+                  'Ingeniero detrás de Chain Duel, el juego de Lightning. Lleva las alianzas, los patrocinios y este sitio.'),
  'tm_tom_r': ('Origen Ganadero', 'Origen Ganadero'), 'tm_tom_p': ('From a Texas ranching family, helping Salvadoran ranchers raise the best beef in the region.', 'De una familia ganadera de Texas, ayuda a los ganaderos salvadoreños a producir la mejor carne de la región.'),
  'tm_andrea_r': ('Origen Ganadero', 'Origen Ganadero'), 'tm_andrea_p': ('Born in El Salvador, back home after years abroad to improve life for Salvadorans.', 'Nacida en El Salvador, de vuelta tras años en el extranjero para mejorar la vida de los salvadoreños.'),
  'tm_zack_r': ('Media and marketing', 'Medios y mercadeo'), 'tm_zack_p': ('Came to El Salvador to work on grassroots Bitcoin adoption with Bitcoin Beach.', 'Llegó a El Salvador para trabajar en la adopción de bitcoin desde las bases con Bitcoin Beach.'),
@@ -116,14 +120,14 @@ S = {
  'tm_will_r': ('Photographer', 'Fotógrafo'), 'tm_will_p': ('Behind most of the photos on this page.', 'Detrás de la mayoría de las fotos de esta página.'),
  'ft_place': ('Lago de Ilopango, El Salvador', 'Lago de Ilopango, El Salvador'),
  'ft_q': ('Questions:', 'Preguntas:'), 'ft_sp': ('Sponsors:', 'Patrocinios:'),
- 'ft_credits': ('Photos and video: the Renaissance Rodeo team, Pedro and Dylan. Music: "No Frills Cumbia" by Kevin MacLeod (incompetech.com), CC BY 4.0.',
-                'Fotos y video: el equipo de Renaissance Rodeo, Pedro y Dylan. Música: "No Frills Cumbia" de Kevin MacLeod (incompetech.com), CC BY 4.0.'),
+ 'ft_credits': ('Photos and video: the Renaissance Rodeo team, Pedro, Dylan and Ryta. Music: "Gearhead" by Kevin MacLeod (incompetech.com), CC BY 4.0.',
+                'Fotos y video: el equipo de Renaissance Rodeo, Pedro, Dylan y Ryta. Música: "Gearhead" de Kevin MacLeod (incompetech.com), CC BY 4.0.'),
 }
 
 PARTNERS = [('clubcocal.png', 'Club Cocal'), ('bitcoin-historico.png', 'Bitcoin Histórico'), ('origen-ganadero.svg', 'Origen Ganadero'),
             ('sazmining.jpg', 'Sazmining'), ('bitcoinlife.png', 'Bitcoin Life'), ('bitdriver.png', 'BitDriver'), ('tbhs.png', 'The Bitcoin Hardware Store'),
             ('bitpoker.png', 'BitPoker SV'), ('beefbackbetter.png', 'Beef Back Better'), ('chainduel.jpg', 'Chain Duel'),
-            (None, 'Los Compadres'), (None, 'Casa Fugeo'), (None, 'Los Holandes')]
+            (None, 'Los Compadres'), (None, 'Casa Fuego'), (None, 'Los Holandes')]
 TEAM = [('james', 'James Syder', True), ('francis', 'Francis Mars', True), ('cam', 'Cam', True)]
 VENUE = 'Apulo%2C%20Ilopango%2C%20El%20Salvador'  # TODO exact pin once the Apulo site is fixed
 
@@ -162,8 +166,10 @@ def render(lang):
     team = []
     for k, name, photo in TEAM:
         pic = f'<img src="{P}img/team/{k}.jpg" alt="" loading="lazy">' if photo else f'<span class="ini" aria-hidden="true">{name[0]}</span>'
-        team.append(f'        <div class="person">{pic}<div><h3>{name}</h3><span class="role">{{{{tm_{k}_r}}}}</span><p>{{{{tm_{k}_p}}}}</p></div></div>')
-    html = TEMPLATE.replace('<!--LOGOS-->', logos).replace('<!--TEAM-->', '\n'.join(team))
+        team.append(f'    <div class="person" id="tm-{k}">{pic}<div><h3>{name}</h3><span class="role">{{{{tm_{k}_r}}}}</span><p>{{{{tm_{k}_p}}}}</p></div></div>')
+    links = [f'<a href="#team" data-person="tm-{k}">{name}</a>' for k, name, _ in TEAM]
+    links = ', '.join(links[:-1]) + ' {{ft_and}} ' + links[-1]
+    html = TEMPLATE.replace('<!--LOGOS-->', logos).replace('<!--TEAM-->', '\n'.join(team)).replace('<!--TEAMLINKS-->', links)
     i18n = open(os.path.join(SRC, f'signup-i18n-{lang}.json'), encoding='utf-8').read()
     html = (html.replace('%P%', P).replace('%LANG%', lang).replace('%VENUE%', VENUE).replace('%I18N%', i18n.replace('<', '\\u003c'))
                 .replace('%SELF%', SITE + ('' if lang == 'en' else 'es/')).replace('%OTHER%', SITE + ('es/' if lang == 'en' else ''))

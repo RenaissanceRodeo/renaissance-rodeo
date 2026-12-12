@@ -151,3 +151,100 @@ footer a { color: #fff; }
 .notfound .code { font-family: var(--display); font-size: clamp(4rem, 14vw, 8rem); line-height: 1; color: #F0C987; }
 .notfound h1 { font-size: clamp(1.4rem, 4vw, 2rem); }
 .notfound a { color: #F0C987; }
+
+/* ---- Compact layout (2026-12-12): fewer, shorter sections ---- */
+section { padding: clamp(44px, 6vw, 80px) 0; }
+.hero .wrap { padding-bottom: clamp(44px, 7vw, 96px); }
+.ctas { align-items: center; gap: 12px 22px; }
+.ctas .watch { color: #fff; font-family: var(--label); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding: 4px 0; }
+.ctas .watch:hover { color: #F0C987; }
+
+/* The day: a sideways row of photos on phones, a 3 x 2 grid on computers. */
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.moment { position: relative; margin: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--night); }
+.moment img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; display: block; }
+.moment figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; color: #fff; font-size: .95rem; line-height: 1.35; background: linear-gradient(transparent, rgba(8,12,22,.88)); }
+.moment figcaption b { display: block; font-family: var(--label); font-size: 1.15rem; letter-spacing: .02em; }
+.swipe { display: none; }
+@media (max-width: 760px) {
+  .moments { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: calc(-1 * max(20px, 4vw)); padding-inline: max(20px, 4vw); scroll-padding-inline: max(20px, 4vw); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .moments::-webkit-scrollbar { display: none; }
+  .moment { flex: 0 0 82%; scroll-snap-align: start; }
+  .moment img { aspect-ratio: 4 / 5; }
+  .swipe { display: block; color: var(--mute); font-size: .9rem; margin-top: 10px; font-family: var(--label); letter-spacing: .04em; }
+}
+
+/* Edition 1: the video and one row of numbers. */
+.recap .grid { margin-top: 22px; align-items: center; }
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; gap: 10px; }
+.stat { border: 0; padding: 0; }
+.stat .what { font-weight: 600; font-size: .95rem; color: var(--mute); }
+@media (max-width: 860px) { .stats { margin-top: 18px; } }
+
+/* Tickets: one signup, one line for Plan B guests. */
+.tickets .signup { max-width: 560px; margin-top: 22px; }
+.tickets .pb { margin-top: 16px; color: #C9D2E2; max-width: 60ch; font-size: .98rem; }
+
+.qs { margin-top: 18px; }
+.qs .links { display: flex; gap: 16px; font-family: var(--label); font-weight: 600; padding-top: 0; margin-top: -6px; }
+.qs details p { max-width: 62ch; }
+
+/* Partners: a compact strip of small logos. */
+.partners h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.logos { grid-template-columns: repeat(auto-fill, minmax(min(112px, calc(33.3% - 8px)), 1fr)); gap: 8px; margin-top: 18px; }
+.tile { height: 60px; padding: 8px; }
+.tile img { max-height: 40px; }
+.tile .word { font-size: clamp(.62rem, 3vw, .8rem); }
+.become { display: block; background: none; padding: 0; margin-top: 18px; color: var(--mute); }
+.become a { font-weight: 600; overflow-wrap: anywhere; }
+
+footer .crew { flex-basis: 100%; color: #C9D2E2; }
+
+/* Edition 1 numbers: a stacked list beside the video on computers, three even columns under it on phones. */
+.recap .grid { align-items: stretch; }
+.stats { display: flex; flex-direction: column; justify-content: center; gap: 0; border-left: 3px solid var(--gold); padding-left: 28px; }
+.stat { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.stat:last-child { border-bottom: 0; }
+.stat .num { font-size: clamp(2.2rem, 3.6vw, 3rem); min-width: 4.2ch; }
+.stat .what { margin: 0; font-size: 1.05rem; color: var(--mute); }
+@media (max-width: 860px) {
+  .stats { flex-direction: row; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 18px; }
+  .stat { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0 0 14px; border-bottom: 0; border-left: 1px solid var(--line); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat .num { font-size: clamp(1.5rem, 7.5vw, 2.2rem); min-width: 0; white-space: nowrap; }
+  .stat .what { font-size: .95rem; }
+}
+@media (min-width: 861px) { .stat { align-items: center; } .stat .num { min-width: 3.6ch; } .stat .what { font-size: 1.1rem; } }
+@media (min-width: 861px) { .stat .num { flex: 0 0 4.5ch; min-width: 0; } }
+
+/* Team card, opened from the names in the footer. */
+footer .crew a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+footer .crew a:hover { color: #F0C987; }
+.team-modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); border: 0; border-radius: 8px; padding: 28px 26px 24px; color: var(--ink); background: var(--paper); box-shadow: 0 24px 80px rgba(0,0,0,.4); }
+.team-modal::backdrop { background: rgba(8,12,22,.6); backdrop-filter: blur(2px); }
+.team-modal h2 { font-size: clamp(1.4rem, 5vw, 1.9rem); padding-right: 30px; }
+.team-modal .lead { font-size: 1rem; margin-top: 10px; }
+.team-modal .x { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--mute); }
+.team-modal .people { display: grid; gap: 6px; margin-top: 18px; }
+.team-modal .person { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px; margin: 0 -10px; border-radius: 6px; }
+.team-modal .person.on { background: rgba(193,154,74,.14); }
+.team-modal .person img, .team-modal .person .ini { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.team-modal .person h3 { font-size: 1.1rem; }
+.team-modal .person .role { font-family: var(--label); font-weight: 600; color: var(--red); font-size: .95rem; }
+.team-modal .person p { color: var(--mute); font-size: .95rem; margin-top: 2px; }
+footer .social { display: flex; align-items: center; gap: 6px; }
+footer .social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -8px 0; border-radius: 50%; color: #fff; }
+footer .social a:hover { color: #F0C987; background: rgba(255,255,255,.08); }
+footer .social svg { width: 20px; height: 20px; }
+footer .social span { margin-left: 4px; color: #C9D2E2; }
+footer .social a:first-child { margin-left: -10px; }
+
+/* Signup: lighter. The label stays for screen readers, the message line only takes room once it has text. */
+.signup label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.signup .msg:empty { display: none; }
+.tickets .signup { padding: 16px; }
+.signup .fine { margin-top: 10px; }
+@media (max-width: 560px) {
+  .signup .row { flex-direction: column; }
+  .signup input[type=email], .signup .btn { flex: none; width: 100%; }
+}

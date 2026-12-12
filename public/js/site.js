@@ -10,4 +10,19 @@
     v.addEventListener('playing', function () { v.hidden = false; }, {once: true});
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
+  // Footer names open the team card.
+  var dlg = document.getElementById('team');
+  if (dlg && dlg.showModal) {
+    document.querySelectorAll('a[data-person]').forEach(function (l) {
+      l.addEventListener('click', function (e) {
+        e.preventDefault();
+        dlg.showModal();
+        var person = document.getElementById(l.getAttribute('data-person'));
+        dlg.querySelectorAll('.person').forEach(function (x) { x.classList.toggle('on', x === person); });
+        if (person) person.scrollIntoView({block: 'nearest'});
+      });
+    });
+    // Tap outside the card closes it.
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
 })();
