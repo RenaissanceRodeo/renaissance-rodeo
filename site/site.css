@@ -248,3 +248,8 @@ footer .social a:first-child { margin-left: -10px; }
   .signup .row { flex-direction: column; }
   .signup input[type=email], .signup .btn { flex: none; width: 100%; }
 }
+
+/* Narrow phones: partner names in the logo tiles never break mid-word */
+@media (max-width: 400px) {
+  .tile .word { font-size: .62rem; overflow-wrap: normal; }
+}
