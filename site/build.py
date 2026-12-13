@@ -167,7 +167,7 @@ def render(lang):
     for k, name, photo in TEAM:
         pic = f'<img src="{P}img/team/{k}.jpg" alt="" loading="lazy">' if photo else f'<span class="ini" aria-hidden="true">{name[0]}</span>'
         team.append(f'    <div class="person" id="tm-{k}">{pic}<div><h3>{name}</h3><span class="role">{{{{tm_{k}_r}}}}</span><p>{{{{tm_{k}_p}}}}</p></div></div>')
-    links = [f'<a href="#team" data-person="tm-{k}">{name}</a>' for k, name, _ in TEAM]
+    links = [f'<a href="#team" data-person="tm-{k}">{name.split()[0]}</a>' for k, name, _ in TEAM]
     links = ', '.join(links[:-1]) + ' {{ft_and}} ' + links[-1]
     html = TEMPLATE.replace('<!--LOGOS-->', logos).replace('<!--TEAM-->', '\n'.join(team)).replace('<!--TEAMLINKS-->', links)
     i18n = open(os.path.join(SRC, f'signup-i18n-{lang}.json'), encoding='utf-8').read()
