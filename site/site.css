@@ -273,3 +273,25 @@ footer .social a:first-child { margin-left: -10px; }
   .why h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
   .why .lead { font-size: 1rem; }
 }
+
+/* After edition 1, in their words: three guest quotes under "Why a rodeo", same navy band. Swipe row on phones, like The day. */
+.why:has(+ .voices) { padding-bottom: clamp(32px, 4vw, 48px); }
+.voices { background: var(--navy); color: #fff; padding: 0 0 clamp(56px, 7vw, 96px); }
+.voices .wrap > .eyebrow { color: #F0C987; margin-bottom: 16px; }
+.vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.voice { margin: 0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 6px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+.voice blockquote { margin: 0; font-size: .98rem; line-height: 1.5; color: #fff; }
+.voice blockquote::before { content: "\201C"; font-family: var(--display); font-size: 1.8em; line-height: 0; vertical-align: -.36em; margin-right: 3px; color: #F0C987; }
+.voice figcaption { margin-top: auto; display: flex; align-items: center; gap: 11px; }
+.voice figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid rgba(240,201,135,.55); }
+.voice figcaption span { display: flex; flex-direction: column; line-height: 1.3; }
+.voice figcaption b { font-family: var(--label); font-weight: 700; font-size: 1.02rem; letter-spacing: .02em; color: #fff; }
+.voice figcaption a { font-size: .84rem; color: #B9C3D6; text-decoration: none; }
+.voice figcaption a:hover { color: #F0C987; text-decoration: underline; text-underline-offset: 3px; }
+.voices .swipe { color: #B9C3D6; }
+@media (max-width: 760px) {
+  .vgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: calc(-1 * max(20px, 4vw)); padding-inline: max(20px, 4vw); scroll-padding-inline: max(20px, 4vw); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .vgrid::-webkit-scrollbar { display: none; }
+  .voice { flex: 0 0 84%; scroll-snap-align: start; padding: 16px 16px 14px; gap: 12px; }
+  .voice blockquote { font-size: .95rem; }
+}
