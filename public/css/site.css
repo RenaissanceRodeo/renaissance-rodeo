@@ -260,19 +260,19 @@ footer .social a:first-child { margin-left: -10px; }
   .tile .word { font-size: .62rem; overflow-wrap: normal; }
 }
 
-/* Why a rodeo: one short statement over the drone shot of the arena by the lake at sunset */
-.why { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: clamp(72px, 11vw, 140px) 0; }
-.why-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.why::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,22,38,.9) 0%, rgba(14,22,38,.72) 55%, rgba(14,22,38,.35) 100%); }
-.why .wrap { position: relative; z-index: 2; }
+/* Why a rodeo: one short statement beside a photo (a white hat with a cross on the band, from behind) */
+.why { background: var(--night); color: #fff; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: stretch; }
+.why-bg { grid-column: 2; grid-row: 1; display: block; width: 100%; height: 100%; min-height: 480px; object-fit: cover; object-position: 45% 50%; }
+.why .wrap { grid-column: 1; grid-row: 1; align-self: center; max-width: none; margin: 0;
+  padding: 64px 48px 64px max(20px, calc((100vw - 1140px) / 2 + max(20px, 4vw))); }
 .why .eyebrow { color: #F0C987; }
-.why h2 { max-width: 20ch; color: #fff; }
+.why h2 { color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
 .why .lead { color: #D5DCE8; max-width: 52ch; }
 @media (max-width: 760px) {
-  .why { padding: 0 0 48px; }
-  .why-bg { position: relative; display: block; height: 220px; object-position: 50% 45%; }
-  .why::before { inset: 0 0 auto 0; height: 220px; background: linear-gradient(180deg, rgba(14,22,38,0) 45%, rgba(14,22,38,1) 100%); }
-  .why .wrap { margin-top: -18px; }
+  .why { display: block; padding: 0 0 48px; position: relative; }
+  .why-bg { height: 230px; min-height: 0; object-position: 45% 30%; }
+  .why::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 230px; background: linear-gradient(180deg, rgba(14,22,38,0) 60%, rgba(14,22,38,1) 100%); pointer-events: none; }
+  .why .wrap { margin-top: -18px; padding: 0 max(20px, 4vw); position: relative; }
   .why h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
   .why .lead { font-size: 1rem; }
 }
