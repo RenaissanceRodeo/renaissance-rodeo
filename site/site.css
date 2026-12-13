@@ -253,3 +253,20 @@ footer .social a:first-child { margin-left: -10px; }
 @media (max-width: 400px) {
   .tile .word { font-size: .62rem; overflow-wrap: normal; }
 }
+
+/* Why a rodeo: one short statement over the drone shot of the arena by the lake at sunset */
+.why { position: relative; overflow: hidden; background: var(--night); color: #fff; padding: clamp(72px, 11vw, 140px) 0; }
+.why-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.why::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,22,38,.9) 0%, rgba(14,22,38,.72) 55%, rgba(14,22,38,.35) 100%); }
+.why .wrap { position: relative; z-index: 2; }
+.why .eyebrow { color: #F0C987; }
+.why h2 { max-width: 20ch; color: #fff; }
+.why .lead { color: #D5DCE8; max-width: 52ch; }
+@media (max-width: 760px) {
+  .why { padding: 0 0 48px; }
+  .why-bg { position: relative; display: block; height: 220px; object-position: 50% 45%; }
+  .why::before { inset: 0 0 auto 0; height: 220px; background: linear-gradient(180deg, rgba(14,22,38,0) 45%, rgba(14,22,38,1) 100%); }
+  .why .wrap { margin-top: -18px; }
+  .why h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+  .why .lead { font-size: 1rem; }
+}
