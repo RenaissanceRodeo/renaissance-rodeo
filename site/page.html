@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=15">
+<link rel="stylesheet" href="%P%css/site.css?v=16">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -121,6 +121,29 @@
       <p class="eyebrow" style="color:#F0C987">{{t_eyebrow}}</p>
       <h2>{{t_h2}}</h2>
       <p class="lead">{{t_lead}}</p>
+      <div class="tiers">
+        <article class="tier">
+          <h3>{{k_gen}}</h3>
+          <p class="for">{{k_gen_for}}</p>
+          <dl class="price"><div><dt>$7</dt><dd>{{k_p_local}}</dd></div><div><dt>$21</dt><dd>{{k_p_intl}}</dd></div></dl>
+          <ul><li>{{k_gen_1}}</li><li>{{k_gen_2}}</li><li>{{k_gen_3}}</li><li>{{k_gen_4}}</li><li>{{k_gen_5}}</li><li>{{k_gen_6}}</li></ul>
+        </article>
+        <article class="tier">
+          <h3>{{k_pb}}</h3>
+          <p class="for">{{k_pb_for}}</p>
+          <dl class="price"><div><dt>{{k_p_pb}}</dt><dd>{{k_p_pb_note}}</dd></div></dl>
+          <ul><li>{{k_all}}</li><li>{{k_pb_1}}</li><li>{{k_pb_2}}</li></ul>
+        </article>
+        <article class="tier vip">
+          <p class="tag">{{k_vip_tag}}</p>
+          <h3>{{k_vip}}</h3>
+          <p class="for">{{k_vip_for}}</p>
+          <dl class="price"><div><dt>$210</dt><dd>{{k_p_vip}}</dd></div></dl>
+          <ul><li>{{k_all}}</li><li>{{k_vip_0}}</li><li>{{k_vip_1}}</li><li>{{k_vip_2}}</li><li>{{k_vip_3}}</li></ul>
+        </article>
+      </div>
+      <p class="swipe" aria-hidden="true">{{d_swipe}}</p>
+      <p class="early">{{k_early}}</p>
       <form class="signup" method="post" action="/api/subscribe" data-lang="%LANG%">
         <label for="email">{{s_label}}</label>
         <div class="row">
@@ -134,7 +157,6 @@
         <noscript><p class="msg">{{s_nojs}}</p></noscript>
       </form>
       <p class="success" id="signup-ok" role="status" tabindex="-1" hidden>{{s_ok}}</p>
-      <p class="pb">{{t_pb}}</p>
     </div>
   </section>
 
