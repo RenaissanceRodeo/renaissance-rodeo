@@ -35,3 +35,17 @@ Subjects:
    API user would need the transactional permission. Rate limit and Turnstile already guard the form.
 2. **A small weekly campaign.** Keep the list as it is, and once a week send the welcome as a campaign to the
    addresses that joined since the last one. No code change; a day or so of delay.
+
+## "Renaissance Rodeo is back" (one-off, to everyone already on the list)
+
+`edition-2-en.html` / `.txt` and `edition-2-es.html` / `.txt`: the same look, for the people who were on the list before
+the welcome email existed: edition 1 ticket buyers (the checkout added them), the MailerLite subscribers and the early
+site signups. They get this one instead of the welcome email ("Thanks for joining" reads oddly to someone who bought a
+ticket a year ago). Sent once, as a listmonk campaign to the EN and ES lists, so `{{ UnsubscribeURL }}` works as it is.
+The footer says why they are getting it. Photo: `public/img/bull-h.jpg`.
+
+Subjects:
+- EN: `Renaissance Rodeo is back · Sunday 31 January`
+- ES: `Renaissance Rodeo vuelve · domingo 31 de enero`
+
+Whoever was already on the list when the welcome job started should not get the welcome email as well.
