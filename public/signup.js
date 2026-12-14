@@ -66,6 +66,66 @@
   // A hint for the typist; the Worker does the real validation.
   const EMAIL_HINT = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  // "Did you mean gmail.com?" A typo'd domain bounces, and the mail provider suspends senders above
+  // about 4 % bounces (Cameron, 2026-12-14), so a near-miss of a common provider gets one warning.
+  // The visitor can take the suggestion or send the address again unchanged; the Worker is not involved.
+  const COMMON_DOMAINS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com',
+    'protonmail.com', 'proton.me', 'hotmail.es', 'yahoo.es', 'outlook.es'];
+  // Real providers one or two letters away from the list above: never "corrected".
+  const KNOWN_OK = ['mail.com', 'gmx.com', 'me.com', 'aol.com', 'ymail.com', 'msn.com', 'mac.com', 'live.es',
+    'yahoo.co', 'yahoo.ca', 'outlook.co'];
+  let warnedFor = '';
+
+  // Optimal string alignment distance (Levenshtein plus swapped neighbours).
+  function distance(a, b) {
+    const d = [];
+    for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (let j = 1; j <= b.length; j++) { d[0][j] = j; }
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  // The corrected address, or '' when the domain looks fine.
+  function suggestion(email) {
+    const at = email.lastIndexOf('@');
+    if (at < 1) return '';
+    const domain = email.slice(at + 1).toLowerCase();
+    if (COMMON_DOMAINS.includes(domain) || KNOWN_OK.includes(domain)) return '';
+    let best = '';
+    let bestDistance = 3;
+    for (const d of COMMON_DOMAINS) {
+      const n = distance(domain, d);
+      const limit = d.length >= 9 ? 2 : 1;
+      if (n <= limit && n < bestDistance) { best = d; bestDistance = n; }
+    }
+    return best ? email.slice(0, at + 1) + best : '';
+  }
+
+  function showSuggestion(fixed) {
+    msg.textContent = '';
+    const use = document.createElement('button');
+    use.type = 'button';
+    use.textContent = fixed;
+    // Looks like a link; inline styles because the stylesheet is versioned separately (CSP allows them).
+    use.style.cssText = 'background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;' +
+      'text-decoration:underline;cursor:pointer;';
+    use.addEventListener('click', () => {
+      input.value = fixed;
+      warnedFor = '';
+      msg.textContent = '';
+      button.focus();
+    });
+    msg.append(text('typo_before'), use, text('typo_after'), text('typo_keep'));
+  }
+
   function turnstileToken() {
     if (window.turnstile && widget) {
       try {
@@ -121,6 +181,14 @@
 
     if (!EMAIL_HINT.test(email)) {
       showError('invalid');
+      input.focus();
+      return;
+    }
+
+    const fixed = suggestion(email);
+    if (fixed && warnedFor !== email && text('typo_before')) {
+      warnedFor = email;
+      showSuggestion(fixed);
       input.focus();
       return;
     }
