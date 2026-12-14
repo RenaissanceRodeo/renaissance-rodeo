@@ -1,0 +1,19 @@
+Ya estás en la lista
+
+Gracias por unirte. Te avisaremos cuando salgan las entradas, antes que nadie.
+
+Domingo 31 de enero de 2027 · desde las 2 PM
+Apulo, Lago de Ilopango, el día después del Plan ₿ Forum.
+
+Monta de toros, el Anillo de Fuego y pólvora sobre el lago. El Bitcoin Farmers Market, pupusas, música en vivo y cumbia hasta la noche.
+
+Agrégalo a tu calendario: https://renaissance.rodeo/rodeo-2027.ics
+Ver el programa: https://renaissance.rodeo/es/
+
+Trae botas y sombrero. ¿Preguntas? Responde a este correo, lo lee una persona.
+
+Nos vemos en el rodeo,
+James, Francis y Cam
+
+--
+Te registraste en renaissance.rodeo. Darte de baja: {{ UnsubscribeURL }}

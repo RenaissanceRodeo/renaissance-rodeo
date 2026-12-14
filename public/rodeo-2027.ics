@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Renaissance Rodeo//Edition 2//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:renaissance-rodeo-2027@renaissance.rodeo
+DTSTAMP:20261214T000000Z
+DTSTART:20270131T200000Z
+DTEND:20270201T050000Z
+SUMMARY:Renaissance Rodeo 2027
+LOCATION:Parque Recreativo Apulo\, Lago de Ilopango\, El Salvador
+DESCRIPTION:Bull riding\, the Fire Ring and fireworks over the lake. Gates
+  2 PM. Tickets and details: https://renaissance.rodeo/ — Monta de toros\
+ , Anillo de Fuego y pólvora sobre el lago. Puertas 2 PM.
+URL:https://renaissance.rodeo/
+END:VEVENT
+END:VCALENDAR
