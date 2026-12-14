@@ -295,3 +295,33 @@ footer .social a:first-child { margin-left: -10px; }
   .voice { flex: 0 0 84%; scroll-snap-align: start; padding: 16px 16px 14px; gap: 12px; }
   .voice blockquote { font-size: .95rem; }
 }
+
+/* Ticket tiers: three quiet cards above the signup, VIP set apart with a gold edge. Swipe row on phones. */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; align-items: stretch; }
+.tier { position: relative; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.tier h3 { margin: 0; font-family: var(--label); font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.tier .for { margin: 6px 0 0; color: #B9C3D6; font-size: .95rem; }
+.tier ul { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.12); color: #E4E9F2; }
+.tier li { position: relative; padding-left: 22px; margin-top: 8px; font-size: .97rem; line-height: 1.4; }
+.tier li:first-child { margin-top: 0; }
+.tier li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: #F0C987; opacity: .8; }
+.tier.vip { background: linear-gradient(180deg, rgba(240,201,135,.10), rgba(240,201,135,.03)); border-color: rgba(240,201,135,.55); }
+.tier .tag { position: absolute; top: 22px; right: 20px; margin: 0; font-family: var(--label); font-weight: 600; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #F0C987; }
+.tickets .swipe { display: none; color: #B9C3D6; }
+.tickets .early { margin: 26px 0 0; color: #fff; font-family: var(--label); font-weight: 600; font-size: 1.1rem; }
+.tickets .early + .signup { margin-top: 10px; }
+@media (max-width: 760px) {
+  .tiers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-inline: calc(-1 * max(20px, 4vw)); padding-inline: max(20px, 4vw); scroll-padding-inline: max(20px, 4vw); scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-top: 22px; }
+  .tiers::-webkit-scrollbar { display: none; }
+  .tiers { align-items: flex-start; }
+  .tier { flex: 0 0 80%; scroll-snap-align: start; padding: 16px 16px 14px; }
+  .tier h3 { font-size: 1.2rem; }
+  .tier .tag { top: 19px; right: 16px; }
+  .tickets .swipe { display: block; }
+}
+.tier .price { margin: 14px 0 0; display: flex; gap: 18px; flex-wrap: wrap; }
+.tier .price div { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+.tier .price dt { font-family: var(--display); font-size: 1.9rem; line-height: 1; color: #fff; }
+.tier .price dd { margin: 4px 0 0; color: #B9C3D6; font-size: .82rem; }
+.tier.vip .price dt { color: #F0C987; }
+@media (max-width: 760px) { .tier .price dt { font-size: 1.6rem; } .tier .price { margin-top: 10px; } .tier ul { margin-top: 12px; padding-top: 10px; } .tier li { font-size: .92rem; margin-top: 5px; } }
