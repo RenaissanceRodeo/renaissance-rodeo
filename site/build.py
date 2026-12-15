@@ -32,7 +32,7 @@ S = {
  'hero_when': ('Sun 31 Jan 2027 · 2 PM · Lake Ilopango', 'Dom 31 ene 2027 · 2 PM · Lago de Ilopango'),
  'chip_family': ('Family day', 'Plan familiar'), 'chip_place': ('Apulo, Lake Ilopango', 'Apulo, Lago de Ilopango'),
  'chip_gates': ('Gates at 2 PM', 'Entrada desde las 2 p. m.'),
- 'cta_list': ('Get early access', 'Avísame de las entradas'), 'cta_watch': ('Watch edition 1', 'Mira la edición 1'),
+ 'cta_list': ('Get early access', 'Acceso anticipado'), 'cta_watch': ('Watch edition 1', 'Ver edición 1'),
  'd_swipe': ('Swipe for more →', 'Desliza para ver más →'),
  'q7': ('Is there VIP?', '¿Hay zona VIP?'), 'a7': ('Yes, with limited places: an exclusive lunch and a boat ride on the lake before the gates open, a shaded area with the best view of the arena, grilled meat and drinks included all day, and the edition\'s cowboy hat. Prices come with the tickets.', 'Sí, con lugares limitados: un almuerzo exclusivo y un paseo en lancha por el lago antes de abrir las puertas, una zona con sombra y la mejor vista de la arena, carne a la parrilla y bebidas incluidas todo el día, y el sombrero vaquero de la edición. Los precios vienen con las entradas.'),
  'soc_x': ('Renaissance Rodeo on X', 'Renaissance Rodeo en X'), 'soc_ig': ('Renaissance Rodeo on Instagram', 'Renaissance Rodeo en Instagram'),
