@@ -1,13 +1,14 @@
 // Renaissance Rodeo site: small helpers only. The signup itself is /signup.js.
 (function () {
-  // Header video: the wide cut on computers, the portrait one on phones (about 1 MB each).
+  // Header video: the wide cut on computers, the portrait one on phones (about 4 MB and 1.4 MB).
   // The photo stays for data savers, reduced motion, or if the video can't play.
   var v = document.querySelector('.hero video');
   var saver = navigator.connection && navigator.connection.saveData;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (v && !saver && !still) {
     v.src = window.matchMedia('(min-width: 761px)').matches ? v.getAttribute('data-wide') : v.getAttribute('data-phone');
-    v.addEventListener('playing', function () { v.hidden = false; }, {once: true});
+    // The video is slightly see-through, so the photo behind it has to go once it plays.
+    v.addEventListener('playing', function () { v.hidden = false; document.querySelector('.hero img.poster').hidden = true; }, {once: true});
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
   // The top bar is see-through, without the name, until the big logo has scrolled away (without this script it is always solid).
