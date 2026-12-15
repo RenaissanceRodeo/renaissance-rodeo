@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=23">
+<link rel="stylesheet" href="%P%css/site.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -37,7 +37,6 @@
   <div class="wrap">
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
-      <a href="#about">{{nav_day}}</a>
       <a href="#edition-1">{{nav_ed1}}</a>
       <a href="#tickets">{{nav_tickets}}</a>
       <a href="#faq">{{nav_faq}}</a>
@@ -55,20 +54,6 @@
       <h1>{{hero_h1}}</h1>
       <p class="when">{{hero_when}}</p>
       <div class="ctas"><a class="btn" href="#tickets">{{cta_list}}</a><a class="watch" href="#edition-1">{{cta_watch}} ▸</a></div>
-    </div>
-  </section>
-
-  <section class="day" id="about">
-    <div class="wrap">
-      <h2 id="day">{{d_h2}}</h2>
-      <div class="moments">
-        <figure class="moment m-bull"><picture><source media="(min-width: 761px)" srcset="%P%img/bull-ride-wide.jpg"><img src="%P%img/bull-ride.jpg" alt="{{m_bull_alt}}" loading="lazy"></picture><figcaption>{{m_bull}}</figcaption></figure>
-        <figure class="moment m-fire"><img src="%P%img/fire-h.jpg" alt="{{m_fire_alt}}" loading="lazy"><figcaption>{{m_fire}}</figcaption></figure>
-        <figure class="moment m-boats"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption>{{m_boats}}</figcaption></figure>
-        <figure class="moment m-grill"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption>{{m_grill}}</figcaption></figure>
-        <figure class="moment m-battle"><img src="%P%img/battle-v5.jpg" alt="{{m_battle_alt}}" loading="lazy"><figcaption>{{m_battle}}</figcaption></figure>
-        <figure class="moment m-works"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption>{{m_works}}</figcaption></figure>
-      </div>
     </div>
   </section>
 
@@ -94,21 +79,19 @@
     </div>
   </section>
 
-  <section class="recap" id="edition-1">
+  <section class="day" id="about">
     <div class="wrap">
-      <p class="eyebrow">{{r_eyebrow}}</p>
-      <h2>{{r_h2}}</h2>
-      <div class="grid">
-        <div>
+      <h2 id="day">{{d_h2}}</h2>
+      <div class="moments">
+        <figure class="moment m-reel" id="edition-1">
           <video controls playsinline preload="none" poster="%P%img/reel-poster-v5.jpg" aria-label="{{r_video_label}}"><source src="%P%video/reel-v5.mp4" type="video/mp4"></video>
-          <p class="cap">{{r_cap}}</p>
-        </div>
-        <div class="stats">
-          <div class="stat"><span class="num">860+</span><span class="what">{{st_guests}}</span></div>
-          <div class="stat"><span class="num">31k</span><span class="what">{{st_views}}</span></div>
-          <div class="stat"><span class="num">13</span><span class="what">{{st_partners}}</span></div>
-        </div>
+          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>{{r_play}}</span></button>
+        </figure>
+        <figure class="moment m-boats"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption>{{m_boats}}</figcaption></figure>
+        <figure class="moment m-grill"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption>{{m_grill}}</figcaption></figure>
+        <figure class="moment m-works"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption>{{m_works}}</figcaption></figure>
       </div>
+      <p class="credit">{{r_cap}}</p>
     </div>
   </section>
 
@@ -201,7 +184,7 @@
 </dialog>
 
 <script type="application/json" id="signup-i18n">%I18N%</script>
-<script src="%P%js/site.js?v=5" defer></script>
+<script src="%P%js/site.js?v=6" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>
