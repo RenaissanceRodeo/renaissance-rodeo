@@ -50,7 +50,7 @@ S = {
  'pb_p': ('Entry for forum pass holders and shuttles from the forum to the lake are being set up with Plan ₿ now. Join the list and you will hear first.',
           'La entrada para quienes tienen pase del foro y los shuttles del foro al lago se están organizando con Plan ₿. Únete a la lista y te avisamos primero.'),
  'pb_link': ('Join the list', 'Únete a la lista'),
- 'd_eyebrow': ('The day', 'El día'), 'd_h2': ('Bulls, beef and a ring of fire.', 'Toros, carne y un anillo de fuego.'),
+ 'd_eyebrow': ('The day', 'El día'), 'd_h2': ('Bulls, beef and family.', 'Toros, carne y familia.'),
  'd_lead': ('The full schedule is coming. This is what the day is built around.', 'El horario completo viene pronto. Así es el día.'),
  'm_bull': ('Bull riding', 'Monta de toros'), 'm_bull_p': ('The main event: riders out of the chute in front of packed stands.', 'El evento principal: jinetes saliendo del cajón frente a gradas llenas.'),
  'm_bull_alt': ('A rider on a bucking bull leaving the chute', 'Un jinete sobre un toro saliendo del cajón'),
