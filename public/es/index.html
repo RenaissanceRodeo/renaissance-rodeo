@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="../icons/icon-512.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preload" href="../fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="stylesheet" href="../css/site.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -38,7 +38,7 @@
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
       <a href="#about">El día</a>
-      <a href="#edition-1">Fotos</a>
+      <a href="#edition-1">Edición 1</a>
       <a href="#tickets">Entradas</a>
       <a href="#faq">Preguntas</a>
     </nav>
@@ -48,38 +48,34 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <picture><source media="(min-width: 761px)" srcset="../img/hero-wide-poster.jpg"><img class="poster" src="../img/hero-phone-poster.jpg" alt="" fetchpriority="high"></picture>
-    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="../video/hero-wide.mp4" data-phone="../video/hero-phone.mp4" hidden></video>
+    <picture><source media="(min-width: 761px)" srcset="../img/hero-wide-poster-v3.jpg"><img class="poster" src="../img/hero-phone-poster-v2.jpg" alt="" fetchpriority="high"></picture>
+    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="../video/hero-wide-v3.mp4" data-phone="../video/hero-phone-v2.mp4" hidden></video>
     <div class="wrap">
       <img class="logo" src="../img/rodeo-logo.png" alt="Renaissance Rodeo">
-      <p class="eyebrow" style="color:#F0C987">Edición 2 · Con Plan ₿ Forum</p>
-      <h1>Rodeo en El Salvador, a la orilla del Lago de Ilopango.</h1>
-      <p class="sub">Domingo 31 de enero de 2027 en Apulo, Ilopango. Monta de toros, el anillo de fuego, mercado, cumbia y parrilla, desde las 2 de la tarde hasta la noche. Un plan para toda la familia.</p>
-      <div class="ctas"><a class="btn" href="#tickets">Avísame de las entradas</a><a class="watch" href="#edition-1">Mira la edición 1 ▸</a></div>
+      <h1>Bienvenidos a tierra de toros</h1>
+      <p class="when">Dom 31 ene 2027 · 2 PM · Lago de Ilopango</p>
+      <div class="ctas"><a class="btn" href="#tickets">Acceso anticipado</a><a class="watch" href="#edition-1">Ver edición 1 ▸</a></div>
     </div>
   </section>
 
   <section class="day" id="about">
     <div class="wrap">
-      <p class="eyebrow">El día</p>
-      <h2 id="day">De la tarde a la noche junto al lago.</h2>
-      <div class="moments" tabindex="0" aria-label="De la tarde a la noche junto al lago.">
-        <figure class="moment"><img src="../img/bull.jpg" alt="Un jinete sobre un toro saliendo del cajón" loading="lazy"><figcaption><b>Monta de toros</b>El evento principal: jinetes saliendo del cajón frente a gradas llenas.</figcaption></figure>
-        <figure class="moment"><img src="../img/fire-h.jpg" alt="Anillo de fuego en la arena de noche" loading="lazy"><figcaption><b>El Anillo de Fuego</b>Al caer la noche, la arena en llamas. El momento que todos grabaron.</figcaption></figure>
-        <figure class="moment"><img src="../img/boats.jpg" alt="Una lancha pintada con la bandera salvadoreña en el Lago de Ilopango" loading="lazy"><figcaption><b>Atardecer en el lago</b>El Lago de Ilopango en la hora dorada.</figcaption></figure>
-        <figure class="moment"><img src="../img/vip-grill.jpg" alt="Chefs cortando carne en la parrilla VIP" loading="lazy"><figcaption><b>La parrilla y los bares VIP</b>Carne a la parrilla todo el día, cócteles y vino.</figcaption></figure>
-        <figure class="moment"><img src="../img/battle-v5.jpg" alt="Mujeres compitiendo en la arena, la carpa llena" loading="lazy"><figcaption><b>La Batalla de la Noche</b>El jalón de cuerda de mujeres: el momento más ruidoso de las gradas.</figcaption></figure>
-        <figure class="moment"><img src="../img/fireworks.jpg" alt="Fuegos artificiales sobre el escenario, jinetes en silueta" loading="lazy"><figcaption><b>Fuegos artificiales y cumbia</b>El cierre sobre la arena y música hasta la noche.</figcaption></figure>
+      <h2 id="day">Toros, carne y familia</h2>
+      <div class="moments">
+        <figure class="moment m-bull"><picture><source media="(min-width: 761px)" srcset="../img/bull-ride-wide.jpg"><img src="../img/bull-ride.jpg" alt="Un jinete con sombrero vaquero y un brazo en alto sobre un toro negro que corcovea" loading="lazy"></picture><figcaption>Monta de toros</figcaption></figure>
+        <figure class="moment m-fire"><img src="../img/fire-h.jpg" alt="Anillo de fuego en la arena de noche" loading="lazy"><figcaption>El Anillo de Fuego</figcaption></figure>
+        <figure class="moment m-boats"><img src="../img/boats.jpg" alt="Una lancha pintada con la bandera salvadoreña en el Lago de Ilopango" loading="lazy"><figcaption>Atardecer en el lago</figcaption></figure>
+        <figure class="moment m-grill"><img src="../img/vip-grill.jpg" alt="Chefs cortando carne en la parrilla VIP" loading="lazy"><figcaption>La parrilla y los bares VIP</figcaption></figure>
+        <figure class="moment m-battle"><img src="../img/battle-v5.jpg" alt="Mujeres compitiendo en la arena, la carpa llena" loading="lazy"><figcaption>La Batalla de la Noche</figcaption></figure>
+        <figure class="moment m-works"><img src="../img/fireworks.jpg" alt="Fuegos artificiales sobre el escenario, jinetes en silueta" loading="lazy"><figcaption>Fuegos artificiales y cumbia</figcaption></figure>
       </div>
-      <p class="swipe" aria-hidden="true">Desliza para ver más →</p>
     </div>
   </section>
 
   <section class="why" id="why">
     <div class="wrap">
       <div class="why-text">
-        <p class="eyebrow">Por qué un rodeo</p>
-        <h2><span>El país renace.</span> <span>El rodeo nunca se fue.</span></h2>
+        <h2><span>El país renace</span> <span>El rodeo nunca se fue</span></h2>
         <p class="lead">La gente del campo y su ganado, la carne al fuego, las familias en las gradas. Locales y visitantes lado a lado. Ahora con bitcoin.</p>
       </div>
       <img class="why-img" src="../img/why-hat.jpg" alt="" width="2000" height="1333" loading="lazy">
@@ -101,11 +97,11 @@
   <section class="recap" id="edition-1">
     <div class="wrap">
       <p class="eyebrow">Edición 1 · 13 de noviembre de 2026</p>
-      <h2>La primera llenó las gradas.</h2>
+      <h2>La primera llenó las gradas</h2>
       <div class="grid">
         <div>
           <video controls playsinline preload="none" poster="../img/reel-poster-v5.jpg" aria-label="La edición 1 en 30 segundos: un toro saliendo del cajón, la arena junto al lago al atardecer desde el dron, las gradas llenas, el helicóptero, la parrilla, un jinete a caballo, un jinete rezando, el anillo de fuego, la monta de toros, la batalla de mujeres y los fuegos artificiales"><source src="../video/reel-v5.mp4" type="video/mp4"></video>
-          <p class="cap">La edición 1 en 30 segundos. Con sonido: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
+          <p class="cap">Música: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
         </div>
         <div class="stats">
           <div class="stat"><span class="num">860+</span><span class="what">asistentes</span></div>
@@ -118,8 +114,7 @@
 
   <section class="tickets" id="tickets">
     <div class="wrap">
-      <p class="eyebrow" style="color:#F0C987">Entradas</p>
-      <h2>Las entradas salen pronto.</h2>
+      <h2>Las entradas salen pronto</h2>
       <p class="lead">Tres formas de entrar. Paga en línea con bitcoin o tarjeta, o en la entrada.</p>
       <div class="tiers">
         <article class="tier">
@@ -162,14 +157,13 @@
 
   <section class="faq" id="faq">
     <div class="wrap">
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2>Lo que todos preguntan.</h2>
+      <h2>Preguntas</h2>
       <div class="qs">
         <details id="getting-there" open><summary>¿Cuándo y dónde?</summary><p>Domingo 31 de enero de 2027, desde las 2 de la tarde hasta la noche. En Apulo, a la orilla del Lago de Ilopango, a unos 30 minutos de San Salvador.</p><p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Apulo%2C%20Ilopango%2C%20El%20Salvador" rel="noopener">Google Maps</a><a href="https://waze.com/ul?q=Apulo%2C%20Ilopango%2C%20El%20Salvador&amp;navigate=yes" rel="noopener">Waze</a></p></details>
         <details><summary>¿Cómo llego?</summary><p>En carro directo a Apulo: los detalles de parqueo vienen con las entradas. Se están organizando shuttles desde San Salvador y Plan ₿ Forum al lago y de regreso; horarios y puntos de salida también vienen con las entradas.</p></details>
-        <details><summary>¿Cuánto cuesta?</summary><p>Los precios se anuncian con las entradas, primero a la lista.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>General cuesta $7 para salvadoreños con DUI y $21 para visitantes internacionales. VIP cuesta $210. Con tu pase de Plan ₿ Forum entras gratis.</p></details>
         <details><summary>¿Cómo se paga?</summary><p>En línea con bitcoin o tarjeta, o en la entrada. ¿Primera vez pagando en bitcoin? Te ayudamos en la entrada y toma un minuto.</p></details>
-        <details><summary>¿Hay zona VIP?</summary><p>Sí, con lugares limitados: un almuerzo exclusivo y un paseo en lancha por el lago antes de abrir las puertas, una zona con sombra y la mejor vista de la arena, carne a la parrilla y bebidas incluidas todo el día, y el sombrero vaquero de la edición. Los precios vienen con las entradas.</p></details>
+        <details><summary>¿Hay zona VIP?</summary><p>Sí, con lugares limitados: un almuerzo exclusivo y un paseo en lancha por el lago antes de abrir las puertas, una zona con sombra y la mejor vista de la arena, carne a la parrilla y bebidas incluidas todo el día, y el sombrero vaquero de la edición. Cuesta $210 por persona.</p></details>
         <details><summary>¿Puedo llevar a mis hijos?</summary><p>Sí. Es un plan para toda la familia.</p></details>
         <details><summary>¿Qué me pongo?</summary><p>Botas, jeans y sombrero para el rodeo, y traje de baño si quieres darte un chapuzón en el lago. Enero es época seca: trae bloqueador.</p></details>
       </div>
@@ -178,8 +172,7 @@
 
   <section class="partners" id="partners">
     <div class="wrap">
-      <p class="eyebrow">Aliados</p>
-      <h2>Aliados de la primera edición.</h2>
+      <h2>Aliados de la primera edición</h2>
       <div class="logos">
         <div class="tile"><img src="../img/partners/clubcocal.png" alt="Club Cocal" loading="lazy"></div>
         <div class="tile"><img src="../img/partners/bitcoin-historico.png" alt="Bitcoin Histórico" loading="lazy"></div>
@@ -236,7 +229,7 @@
           "typo_keep": " O envíalo otra vez tal como lo escribiste.",
           "success_confirm": "Ya casi: revise su bandeja de entrada y confirme su correo electrónico."
         }</script>
-<script src="../js/site.js?v=3" defer></script>
+<script src="../js/site.js?v=5" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>

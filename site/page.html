@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=16">
+<link rel="stylesheet" href="%P%css/site.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -48,37 +48,33 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <picture><source media="(min-width: 761px)" srcset="%P%img/hero-wide-poster.jpg"><img class="poster" src="%P%img/hero-phone-poster.jpg" alt="" fetchpriority="high"></picture>
-    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="%P%video/hero-wide.mp4" data-phone="%P%video/hero-phone.mp4" hidden></video>
+    <picture><source media="(min-width: 761px)" srcset="%P%img/hero-wide-poster-v3.jpg"><img class="poster" src="%P%img/hero-phone-poster-v2.jpg" alt="" fetchpriority="high"></picture>
+    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="%P%video/hero-wide-v3.mp4" data-phone="%P%video/hero-phone-v2.mp4" hidden></video>
     <div class="wrap">
       <img class="logo" src="%P%img/rodeo-logo.png" alt="{{logo_alt}}">
-      <p class="eyebrow" style="color:#F0C987">{{hero_eyebrow}}</p>
       <h1>{{hero_h1}}</h1>
-      <p class="sub">{{hero_sub}}</p>
+      <p class="when">{{hero_when}}</p>
       <div class="ctas"><a class="btn" href="#tickets">{{cta_list}}</a><a class="watch" href="#edition-1">{{cta_watch}} ▸</a></div>
     </div>
   </section>
 
   <section class="day" id="about">
     <div class="wrap">
-      <p class="eyebrow">{{d_eyebrow}}</p>
       <h2 id="day">{{d_h2}}</h2>
-      <div class="moments" tabindex="0" aria-label="{{d_h2}}">
-        <figure class="moment"><img src="%P%img/bull.jpg" alt="{{m_bull_alt}}" loading="lazy"><figcaption><b>{{m_bull}}</b>{{m_bull_p}}</figcaption></figure>
-        <figure class="moment"><img src="%P%img/fire-h.jpg" alt="{{m_fire_alt}}" loading="lazy"><figcaption><b>{{m_fire}}</b>{{m_fire_p}}</figcaption></figure>
-        <figure class="moment"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption><b>{{m_boats}}</b>{{m_boats_p}}</figcaption></figure>
-        <figure class="moment"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption><b>{{m_grill}}</b>{{m_grill_p}}</figcaption></figure>
-        <figure class="moment"><img src="%P%img/battle-v5.jpg" alt="{{m_battle_alt}}" loading="lazy"><figcaption><b>{{m_battle}}</b>{{m_battle_p}}</figcaption></figure>
-        <figure class="moment"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption><b>{{m_works}}</b>{{m_works_p}}</figcaption></figure>
+      <div class="moments">
+        <figure class="moment m-bull"><picture><source media="(min-width: 761px)" srcset="%P%img/bull-ride-wide.jpg"><img src="%P%img/bull-ride.jpg" alt="{{m_bull_alt}}" loading="lazy"></picture><figcaption>{{m_bull}}</figcaption></figure>
+        <figure class="moment m-fire"><img src="%P%img/fire-h.jpg" alt="{{m_fire_alt}}" loading="lazy"><figcaption>{{m_fire}}</figcaption></figure>
+        <figure class="moment m-boats"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption>{{m_boats}}</figcaption></figure>
+        <figure class="moment m-grill"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption>{{m_grill}}</figcaption></figure>
+        <figure class="moment m-battle"><img src="%P%img/battle-v5.jpg" alt="{{m_battle_alt}}" loading="lazy"><figcaption>{{m_battle}}</figcaption></figure>
+        <figure class="moment m-works"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption>{{m_works}}</figcaption></figure>
       </div>
-      <p class="swipe" aria-hidden="true">{{d_swipe}}</p>
     </div>
   </section>
 
   <section class="why" id="why">
     <div class="wrap">
       <div class="why-text">
-        <p class="eyebrow">{{w_eyebrow}}</p>
         <h2>{{w_h2}}</h2>
         <p class="lead">{{w_p}}</p>
       </div>
@@ -118,7 +114,6 @@
 
   <section class="tickets" id="tickets">
     <div class="wrap">
-      <p class="eyebrow" style="color:#F0C987">{{t_eyebrow}}</p>
       <h2>{{t_h2}}</h2>
       <p class="lead">{{t_lead}}</p>
       <div class="tiers">
@@ -162,7 +157,6 @@
 
   <section class="faq" id="faq">
     <div class="wrap">
-      <p class="eyebrow">{{q_eyebrow}}</p>
       <h2>{{q_h2}}</h2>
       <div class="qs">
         <details id="getting-there" open><summary>{{q2}}</summary><p>{{a2}}</p><p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%VENUE%" rel="noopener">{{g_maps}}</a><a href="https://waze.com/ul?q=%VENUE%&amp;navigate=yes" rel="noopener">{{g_waze}}</a></p></details>
@@ -178,7 +172,6 @@
 
   <section class="partners" id="partners">
     <div class="wrap">
-      <p class="eyebrow">{{p_eyebrow}}</p>
       <h2>{{p_h2}}</h2>
       <div class="logos">
 <!--LOGOS-->
@@ -208,7 +201,7 @@
 </dialog>
 
 <script type="application/json" id="signup-i18n">%I18N%</script>
-<script src="%P%js/site.js?v=3" defer></script>
+<script src="%P%js/site.js?v=5" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>
