@@ -121,7 +121,7 @@ S = {
                  'Se están organizando shuttles desde San Salvador al lago y de regreso. Horarios y puntos de salida se anuncian con las entradas.'),
  'g_maps': ('Google Maps', 'Google Maps'), 'g_waze': ('Waze', 'Waze'),
  'p_eyebrow': ('Partners', 'Aliados'), 'p_h2': ('Partners of the first edition', 'Aliados de la primera edición'),
- 'p_become': ('Want your brand on edition 2? One brand per moment:', '¿Quieren su marca en la edición 2? Una marca por momento:'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
+ 'p_become': ('Want your brand on edition 2?', '¿Quieren su marca en la edición 2?'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
  'p_write': ('Write to us', 'Escríbannos'),
  'a_eyebrow': ('Who we are', 'Quiénes somos'), 'a_h2': ('Built by ranchers and Bitcoiners in El Salvador.', 'Hecho por ganaderos y bitcoiners en El Salvador.'),
  'a_lead': ("The rodeo celebrates the men and women behind the country's cowboy culture, and brings locals and visitors together around it.",
@@ -143,7 +143,7 @@ S = {
 
 PARTNERS = [('clubcocal.png', 'Club Cocal'), ('bitcoin-historico.png', 'Bitcoin Histórico'), ('origen-ganadero.svg', 'Origen Ganadero'),
             ('sazmining.jpg', 'Sazmining'), ('bitcoinlife.png', 'Bitcoin Life'), ('bitdriver.png', 'BitDriver'), ('tbhs.png', 'The Bitcoin Hardware Store'),
-            ('bitpoker.png', 'BitPoker SV'), ('beefbackbetter.png', 'Beef Back Better'), ('chainduel.jpg', 'Chain Duel'),
+            ('bitpoker.png', 'BitPoker SV'), ('beefbackbetter.png', 'Beef Back Better'), ('chainduel-v2.png', 'Chain Duel'),
             (None, 'Los Compadres'), (None, 'Casa Fuego'), (None, 'Los Holandes')]
 TEAM = [('james', 'James Syder', True), ('francis', 'Francis Mars', True), ('cam', 'Cam', True)]
 VENUE = 'Apulo%2C%20Ilopango%2C%20El%20Salvador'  # TODO exact pin once the Apulo site is fixed

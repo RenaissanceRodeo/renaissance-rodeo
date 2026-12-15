@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="../icons/icon-512.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preload" href="../fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=27">
+<link rel="stylesheet" href="../css/site.css?v=28">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -37,8 +37,8 @@
   <div class="wrap">
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
-      <a class="story" href="#why">La historia</a>
       <a href="#edition-1">Edición 1</a>
+      <a class="story" href="#why">La historia</a>
       <a class="go" href="#tickets">Entradas</a>
       <a href="#faq">Preguntas</a>
     </nav>
@@ -55,6 +55,22 @@
       <h1>Bienvenidos a tierra de toros</h1>
       <p class="when">Dom 31 ene 2027 · 2 PM · Lago de Ilopango</p>
       <div class="ctas"><a class="btn" href="#tickets">Acceso anticipado</a><a class="watch" href="#edition-1">Ver edición 1 ▸</a></div>
+    </div>
+  </section>
+
+  <section class="day" id="about">
+    <div class="wrap">
+      <h2 id="day">Toros, carne y familia</h2>
+      <div class="moments">
+        <figure class="moment m-reel" id="edition-1">
+          <video controls playsinline preload="none" poster="../img/reel-poster-v5.jpg" aria-label="La edición 1 en 30 segundos: un toro saliendo del cajón, la arena junto al lago al atardecer desde el dron, las gradas llenas, el helicóptero, la parrilla, un jinete a caballo, un jinete rezando, el anillo de fuego, la monta de toros, la batalla de mujeres y los fuegos artificiales"><source src="../video/reel-v5.mp4" type="video/mp4"></video>
+          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>Mira la edición 1 en 30 segundos</span></button>
+        </figure>
+        <figure class="moment m-boats"><img src="../img/boats.jpg" alt="Una lancha pintada con la bandera salvadoreña en el Lago de Ilopango" loading="lazy"><figcaption>Un día en el lago</figcaption></figure>
+        <figure class="moment m-grill"><img src="../img/vip-grill.jpg" alt="Chefs cortando carne en la parrilla VIP" loading="lazy"><figcaption>La parrilla y los bares VIP</figcaption></figure>
+        <figure class="moment m-works"><img src="../img/fireworks.jpg" alt="Fuegos artificiales sobre el escenario, jinetes en silueta" loading="lazy"><figcaption>Fuegos artificiales y cumbia</figcaption></figure>
+      </div>
+      <p class="credit">Música: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
     </div>
   </section>
 
@@ -80,19 +96,25 @@
     </div>
   </section>
 
-  <section class="day" id="about">
+  <section class="partners" id="partners">
     <div class="wrap">
-      <h2 id="day">Toros, carne y familia</h2>
-      <div class="moments">
-        <figure class="moment m-reel" id="edition-1">
-          <video controls playsinline preload="none" poster="../img/reel-poster-v5.jpg" aria-label="La edición 1 en 30 segundos: un toro saliendo del cajón, la arena junto al lago al atardecer desde el dron, las gradas llenas, el helicóptero, la parrilla, un jinete a caballo, un jinete rezando, el anillo de fuego, la monta de toros, la batalla de mujeres y los fuegos artificiales"><source src="../video/reel-v5.mp4" type="video/mp4"></video>
-          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>Mira la edición 1 en 30 segundos</span></button>
-        </figure>
-        <figure class="moment m-boats"><img src="../img/boats.jpg" alt="Una lancha pintada con la bandera salvadoreña en el Lago de Ilopango" loading="lazy"><figcaption>Un día en el lago</figcaption></figure>
-        <figure class="moment m-grill"><img src="../img/vip-grill.jpg" alt="Chefs cortando carne en la parrilla VIP" loading="lazy"><figcaption>La parrilla y los bares VIP</figcaption></figure>
-        <figure class="moment m-works"><img src="../img/fireworks.jpg" alt="Fuegos artificiales sobre el escenario, jinetes en silueta" loading="lazy"><figcaption>Fuegos artificiales y cumbia</figcaption></figure>
+      <h2>Aliados de la primera edición</h2>
+      <div class="logos">
+        <div class="tile"><img src="../img/partners/clubcocal.png" alt="Club Cocal" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/bitcoin-historico.png" alt="Bitcoin Histórico" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/origen-ganadero.svg" alt="Origen Ganadero" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/sazmining.jpg" alt="Sazmining" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/bitcoinlife.png" alt="Bitcoin Life" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/bitdriver.png" alt="BitDriver" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/tbhs.png" alt="The Bitcoin Hardware Store" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/bitpoker.png" alt="BitPoker SV" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/beefbackbetter.png" alt="Beef Back Better" loading="lazy"></div>
+        <div class="tile"><img src="../img/partners/chainduel-v2.png" alt="Chain Duel" loading="lazy"></div>
+        <div class="tile"><span class="word">Los Compadres</span></div>
+        <div class="tile"><span class="word">Casa Fuego</span></div>
+        <div class="tile"><span class="word">Los Holandes</span></div>
+        <p class="become">¿Quieren su marca en la edición 2? <a href="mailto:sponsors@renaissance.rodeo">sponsors@renaissance.rodeo</a></p>
       </div>
-      <p class="credit">Música: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
     </div>
   </section>
 
@@ -151,28 +173,6 @@
         <details><summary>¿Puedo llevar a mis hijos?</summary><p>Sí. Es un plan para toda la familia.</p></details>
         <details><summary>¿Qué me pongo?</summary><p>Botas, jeans y sombrero para el rodeo, y traje de baño si quieres darte un chapuzón en el lago. Enero es época seca: trae bloqueador.</p></details>
       </div>
-    </div>
-  </section>
-
-  <section class="partners" id="partners">
-    <div class="wrap">
-      <h2>Aliados de la primera edición</h2>
-      <div class="logos">
-        <div class="tile"><img src="../img/partners/clubcocal.png" alt="Club Cocal" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/bitcoin-historico.png" alt="Bitcoin Histórico" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/origen-ganadero.svg" alt="Origen Ganadero" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/sazmining.jpg" alt="Sazmining" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/bitcoinlife.png" alt="Bitcoin Life" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/bitdriver.png" alt="BitDriver" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/tbhs.png" alt="The Bitcoin Hardware Store" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/bitpoker.png" alt="BitPoker SV" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/beefbackbetter.png" alt="Beef Back Better" loading="lazy"></div>
-        <div class="tile"><img src="../img/partners/chainduel.jpg" alt="Chain Duel" loading="lazy"></div>
-        <div class="tile"><span class="word">Los Compadres</span></div>
-        <div class="tile"><span class="word">Casa Fuego</span></div>
-        <div class="tile"><span class="word">Los Holandes</span></div>
-      </div>
-      <p class="become">¿Quieren su marca en la edición 2? Una marca por momento: <a href="mailto:sponsors@renaissance.rodeo">sponsors@renaissance.rodeo</a></p>
     </div>
   </section>
 
