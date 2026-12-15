@@ -358,14 +358,21 @@ footer .social a:first-child { margin-left: -10px; }
   }
 }
 @keyframes gleam { 0%, 80% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-/* Computers: the header video ends in a short fade to the blue of the section under it. */
+/* Computers: the header video blends into the blue of the section under it; many small steps, slow at both ends, so no band shows. */
 @media (min-width: 761px) {
-  .hero::after { background: linear-gradient(transparent calc(100% - 110px), rgba(20,33,57,.35) calc(100% - 55px), var(--navy) 100%), linear-gradient(90deg, rgba(20,33,57,.92) 0%, rgba(20,33,57,.72) 45%, rgba(20,33,57,.08) 100%); }
+  .hero::after { background: linear-gradient(rgba(20,33,57,0) calc(100% - 170px), rgba(20,33,57,0.03) calc(100% - 153px), rgba(20,33,57,0.1) calc(100% - 136px), rgba(20,33,57,0.22) calc(100% - 119px), rgba(20,33,57,0.35) calc(100% - 102px), rgba(20,33,57,0.5) calc(100% - 85px), rgba(20,33,57,0.65) calc(100% - 68px), rgba(20,33,57,0.78) calc(100% - 51px), rgba(20,33,57,0.9) calc(100% - 34px), rgba(20,33,57,0.97) calc(100% - 17px), rgba(20,33,57,1) calc(100% - 0px)), linear-gradient(90deg, rgba(20,33,57,.92) 0%, rgba(20,33,57,.72) 45%, rgba(20,33,57,.08) 100%); }
 }
-/* Phones: the last 45px of the header video turn transparent over the top of the hat photo, so one dissolves into the other. */
+/* Phones: the last 24px of the header video turn transparent over the black sky of the hat photo, above the hats, so one dissolves into the other. */
 @media (max-width: 760px) {
-  .hero { z-index: 1; -webkit-mask-image: linear-gradient(#000 calc(100% - 45px), transparent); mask-image: linear-gradient(#000 calc(100% - 45px), transparent); }
-  .why { margin-top: -45px; }
+  .hero { z-index: 1; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+  .why { margin-top: -24px; }
+}
+/* Very small phones: the header line and both links each stay on one line. */
+@media (max-width: 359px) {
+  .hero h1 { font-size: 1.6rem; }
+  .hero .ctas { column-gap: 14px; }
+  .hero .ctas .btn { padding-inline: 12px; letter-spacing: .02em; }
+  .hero .ctas .watch { letter-spacing: .02em; }
 }
 /* Small phones: the story is right under the header, so its link is the one to go. */
 @media (max-width: 385px) { .bar nav .story { display: none; } }
