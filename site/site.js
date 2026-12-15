@@ -16,6 +16,24 @@
   if (logo && bar && window.IntersectionObserver) {
     new IntersectionObserver(function (e) { bar.classList.toggle('at-top', e[e.length - 1].isIntersecting); }, {rootMargin: '-84px 0px 0px 0px'}).observe(logo);
   }
+  // Once the header's own button has scrolled away, Tickets in the menu gleams now and then.
+  var cta = document.querySelector('.hero .btn');
+  if (cta && bar && window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { bar.classList.toggle('past-cta', !e[e.length - 1].isIntersecting && e[e.length - 1].boundingClientRect.top < 100); }, {rootMargin: '-60px 0px 0px 0px'}).observe(cta);
+  }
+  // Edition 1 video: its name and a play sign cover it until it plays, then the normal controls (without this script: always the controls).
+  var reel = document.querySelector('.m-reel video'), play = document.querySelector('.m-reel .play');
+  if (reel && play) {
+    reel.controls = false; play.hidden = false;
+    play.addEventListener('click', function () {
+      play.hidden = true; reel.controls = true; reel.focus();
+      var r = reel.play(); if (r && r.catch) r.catch(function () {});
+    });
+    reel.addEventListener('ended', function () {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      reel.controls = false; reel.load(); play.hidden = false;
+    });
+  }
   // Footer names open the team card.
   var dlg = document.getElementById('team');
   if (dlg && dlg.showModal) {

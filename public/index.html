@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=23">
+<link rel="stylesheet" href="css/site.css?v=27">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,9 +37,9 @@
   <div class="wrap">
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
-      <a href="#about">The day</a>
+      <a class="story" href="#why">The story</a>
       <a href="#edition-1">Edition 1</a>
-      <a href="#tickets">Tickets</a>
+      <a class="go" href="#tickets">Tickets</a>
       <a href="#faq">Questions</a>
     </nav>
     <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
@@ -55,20 +55,6 @@
       <h1>Welcome to Bull Country</h1>
       <p class="when">Sun 31 Jan 2027 · 2 PM · Lake Ilopango</p>
       <div class="ctas"><a class="btn" href="#tickets">Get early access</a><a class="watch" href="#edition-1">Watch edition 1 ▸</a></div>
-    </div>
-  </section>
-
-  <section class="day" id="about">
-    <div class="wrap">
-      <h2 id="day">Bulls, beef and family</h2>
-      <div class="moments">
-        <figure class="moment m-bull"><picture><source media="(min-width: 761px)" srcset="img/bull-ride-wide.jpg"><img src="img/bull-ride.jpg" alt="A rider in a cowboy hat, one arm in the air, on a bucking black bull" loading="lazy"></picture><figcaption>Bull riding</figcaption></figure>
-        <figure class="moment m-fire"><img src="img/fire-h.jpg" alt="Fire ring across the arena at night" loading="lazy"><figcaption>The Fire Ring</figcaption></figure>
-        <figure class="moment m-boats"><img src="img/boats.jpg" alt="A painted lancha under the Salvadoran flag on Lago de Ilopango" loading="lazy"><figcaption>Sunset on the lake</figcaption></figure>
-        <figure class="moment m-grill"><img src="img/vip-grill.jpg" alt="Chefs carving beef at the VIP grill" loading="lazy"><figcaption>The VIP grill and bars</figcaption></figure>
-        <figure class="moment m-battle"><img src="img/battle-v5.jpg" alt="Women competing in the arena, the tent packed" loading="lazy"><figcaption>The Battle of the Night</figcaption></figure>
-        <figure class="moment m-works"><img src="img/fireworks.jpg" alt="Fireworks over the arena stage, riders in silhouette" loading="lazy"><figcaption>Fireworks and cumbia</figcaption></figure>
-      </div>
     </div>
   </section>
 
@@ -94,21 +80,19 @@
     </div>
   </section>
 
-  <section class="recap" id="edition-1">
+  <section class="day" id="about">
     <div class="wrap">
-      <p class="eyebrow">Edition 1 · 13 November 2026</p>
-      <h2>The first one filled the stands</h2>
-      <div class="grid">
-        <div>
+      <h2 id="day">Bulls, beef and family</h2>
+      <div class="moments">
+        <figure class="moment m-reel" id="edition-1">
           <video controls playsinline preload="none" poster="img/reel-poster-v5.jpg" aria-label="Edition 1 in 30 seconds: a bull out of the chute, the arena by the lake at sunset from the drone, full stands, the helicopter, the grill, a horse rider, a rider praying, the fire ring, bull riding, the women's battle and the fireworks"><source src="video/reel-v5.mp4" type="video/mp4"></video>
-          <p class="cap">Music: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
-        </div>
-        <div class="stats">
-          <div class="stat"><span class="num">860+</span><span class="what">guests</span></div>
-          <div class="stat"><span class="num">31k</span><span class="what">views on X</span></div>
-          <div class="stat"><span class="num">13</span><span class="what">partners</span></div>
-        </div>
+          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>Watch edition 1 in 30 seconds</span></button>
+        </figure>
+        <figure class="moment m-boats"><img src="img/boats.jpg" alt="A painted lancha under the Salvadoran flag on Lago de Ilopango" loading="lazy"><figcaption>A day on the lake</figcaption></figure>
+        <figure class="moment m-grill"><img src="img/vip-grill.jpg" alt="Chefs carving beef at the VIP grill" loading="lazy"><figcaption>The VIP grill and bars</figcaption></figure>
+        <figure class="moment m-works"><img src="img/fireworks.jpg" alt="Fireworks over the arena stage, riders in silhouette" loading="lazy"><figcaption>Fireworks and cumbia</figcaption></figure>
       </div>
+      <p class="credit">Music: Gearhead, Kevin MacLeod (CC BY 4.0).</p>
     </div>
   </section>
 
@@ -229,7 +213,7 @@
           "typo_keep": " Or send it again as you typed it.",
           "success_confirm": "Almost there — check your inbox and confirm your email address."
         }</script>
-<script src="js/site.js?v=5" defer></script>
+<script src="js/site.js?v=7" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>
