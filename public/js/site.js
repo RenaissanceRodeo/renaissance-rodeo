@@ -16,6 +16,11 @@
   if (logo && bar && window.IntersectionObserver) {
     new IntersectionObserver(function (e) { bar.classList.toggle('at-top', e[e.length - 1].isIntersecting); }, {rootMargin: '-84px 0px 0px 0px'}).observe(logo);
   }
+  // Once the header's own button has scrolled away, Tickets in the menu gleams now and then.
+  var cta = document.querySelector('.hero .btn');
+  if (cta && bar && window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { bar.classList.toggle('past-cta', !e[e.length - 1].isIntersecting && e[e.length - 1].boundingClientRect.top < 100); }, {rootMargin: '-60px 0px 0px 0px'}).observe(cta);
+  }
   // Edition 1 video: its name and a play sign cover it until it plays, then the normal controls (without this script: always the controls).
   var reel = document.querySelector('.m-reel video'), play = document.querySelector('.m-reel .play');
   if (reel && play) {

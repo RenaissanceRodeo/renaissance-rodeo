@@ -349,3 +349,14 @@ footer .social a:first-child { margin-left: -10px; }
 .partners { background: var(--paper); border-top: 0; padding-top: 0; }
 .btn, .bar .lang, .why-img, .voice, .tier, .signup, .signup input[type=email], .success, .tile, .team-modal, .team-modal .person { border-radius: 0; }
 .tier li::before { border-radius: 0; }
+
+/* Menu: once the header's own button has scrolled away (.past-cta, set by site.js), a gleam of gold crosses Tickets every 7 seconds. */
+@media (max-width: 760px) { .bar nav { gap: 0 12px; } }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar.past-cta nav .go:not(:hover) { color: transparent; background: linear-gradient(105deg, #fff 38%, #F3D6A4 50%, #fff 62%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: gleam 7s ease-in-out -4.6s infinite; }
+  }
+}
+@keyframes gleam { 0%, 80% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+/* Small phones: the story is right under the header, so its link is the one to go. */
+@media (max-width: 385px) { .bar nav .story { display: none; } }

@@ -26,7 +26,7 @@ S = {
           'Rodeo salvadoreño en Apulo, Lago de Ilopango, el domingo 31 de enero de 2027. Monta de toros, jaripeo, anillo de fuego, mercado de productores, cumbia y parrilla. Plan familiar de domingo.'),
  'skip': ('Skip to content', 'Saltar al contenido'),
  'nav_ed2': ('The event', 'El evento'), 'nav_faq': ('Questions', 'Preguntas'), 'nav_tickets': ('Tickets', 'Entradas'), 'nav_there': ('Getting there', 'Cómo llegar'),
- 'nav_ed1': ('Edition 1', 'Edición 1'), 'nav_partners': ('Questions', 'Preguntas'),
+ 'nav_why': ('The story', 'La historia'), 'nav_ed1': ('Edition 1', 'Edición 1'), 'nav_partners': ('Questions', 'Preguntas'),
  'lang_other': ('Español', 'English'), 'lang_code': ('es', 'en'),
  'hero_h1': ('Welcome to Bull Country', 'Bienvenidos a tierra de toros'),
  'hero_when': ('Sun 31 Jan 2027 · 2 PM · Lake Ilopango', 'Dom 31 ene 2027 · 2 PM · Lago de Ilopango'),

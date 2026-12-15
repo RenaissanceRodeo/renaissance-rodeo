@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=24">
+<link rel="stylesheet" href="%P%css/site.css?v=25">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -37,8 +37,9 @@
   <div class="wrap">
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
+      <a class="story" href="#why">{{nav_why}}</a>
       <a href="#edition-1">{{nav_ed1}}</a>
-      <a href="#tickets">{{nav_tickets}}</a>
+      <a class="go" href="#tickets">{{nav_tickets}}</a>
       <a href="#faq">{{nav_faq}}</a>
     </nav>
     <a class="lang" href="%OTHERREL%" hreflang="{{lang_code}}" lang="{{lang_code}}">{{lang_other}}</a>
@@ -184,7 +185,7 @@
 </dialog>
 
 <script type="application/json" id="signup-i18n">%I18N%</script>
-<script src="%P%js/site.js?v=6" defer></script>
+<script src="%P%js/site.js?v=7" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>
