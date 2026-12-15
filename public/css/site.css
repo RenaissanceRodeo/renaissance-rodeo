@@ -358,5 +358,14 @@ footer .social a:first-child { margin-left: -10px; }
   }
 }
 @keyframes gleam { 0%, 80% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+/* Computers: the header video ends in a short fade to the blue of the section under it. */
+@media (min-width: 761px) {
+  .hero::after { background: linear-gradient(transparent calc(100% - 110px), rgba(20,33,57,.35) calc(100% - 55px), var(--navy) 100%), linear-gradient(90deg, rgba(20,33,57,.92) 0%, rgba(20,33,57,.72) 45%, rgba(20,33,57,.08) 100%); }
+}
+/* Phones: the last 45px of the header video turn transparent over the top of the hat photo, so one dissolves into the other. */
+@media (max-width: 760px) {
+  .hero { z-index: 1; -webkit-mask-image: linear-gradient(#000 calc(100% - 45px), transparent); mask-image: linear-gradient(#000 calc(100% - 45px), transparent); }
+  .why { margin-top: -45px; }
+}
 /* Small phones: the story is right under the header, so its link is the one to go. */
 @media (max-width: 385px) { .bar nav .story { display: none; } }
