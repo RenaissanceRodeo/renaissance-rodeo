@@ -346,7 +346,7 @@ footer .social a:first-child { margin-left: -10px; }
 }
 
 /* Warm off-white and square corners (2026-12-15). */
-.partners { background: var(--paper); border-top: 0; padding-top: 0; }
+.partners { background: var(--paper); border-top: 0; }
 .btn, .bar .lang, .why-img, .voice, .tier, .signup, .signup input[type=email], .success, .tile, .team-modal, .team-modal .person { border-radius: 0; }
 .tier li::before { border-radius: 0; }
 
@@ -358,14 +358,15 @@ footer .social a:first-child { margin-left: -10px; }
   }
 }
 @keyframes gleam { 0%, 80% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-/* Computers: the header video blends into the blue of the section under it; many small steps, slow at both ends, so no band shows. */
-@media (min-width: 761px) {
-  .hero::after { background: linear-gradient(rgba(20,33,57,0) calc(100% - 170px), rgba(20,33,57,0.03) calc(100% - 153px), rgba(20,33,57,0.1) calc(100% - 136px), rgba(20,33,57,0.22) calc(100% - 119px), rgba(20,33,57,0.35) calc(100% - 102px), rgba(20,33,57,0.5) calc(100% - 85px), rgba(20,33,57,0.65) calc(100% - 68px), rgba(20,33,57,0.78) calc(100% - 51px), rgba(20,33,57,0.9) calc(100% - 34px), rgba(20,33,57,0.97) calc(100% - 17px), rgba(20,33,57,1) calc(100% - 0px)), linear-gradient(90deg, rgba(20,33,57,.92) 0%, rgba(20,33,57,.72) 45%, rgba(20,33,57,.08) 100%); }
-}
-/* Phones: the last 24px of the header video turn transparent over the black sky of the hat photo, above the hats, so one dissolves into the other. */
-@media (max-width: 760px) {
-  .hero { z-index: 1; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
-  .why { margin-top: -24px; }
+/* Partners: the invitation to sponsor is the last thing in the grid. On computers the logos are bigger, five to a row, and it is a box that fills the two places left after 13 logos. */
+.logos .become { grid-column: 1 / -1; margin-top: 10px; }
+@media (min-width: 1000px) {
+  .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+  .tile { height: 112px; padding: 16px 20px; }
+  .tile img { max-height: 72px; }
+  .tile .word { font-size: 1.15rem; }
+  .logos .become { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; margin: 0; padding: 8px 24px; background: var(--navy); color: #fff; border-radius: 0; line-height: 1.4; }
+  .logos .become a { color: #F0C987; }
 }
 /* Very small phones: the header line and both links each stay on one line. */
 @media (max-width: 359px) {
@@ -374,5 +375,5 @@ footer .social a:first-child { margin-left: -10px; }
   .hero .ctas .btn { padding-inline: 12px; letter-spacing: .02em; }
   .hero .ctas .watch { letter-spacing: .02em; }
 }
-/* Small phones: the story is right under the header, so its link is the one to go. */
+/* Small phones: four links do not fit, and the story is the one to go. */
 @media (max-width: 385px) { .bar nav .story { display: none; } }

@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=27">
+<link rel="stylesheet" href="%P%css/site.css?v=28">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -37,8 +37,8 @@
   <div class="wrap">
     <a class="brand" href="#top">Renaissance Rodeo</a>
     <nav aria-label="Sections">
-      <a class="story" href="#why">{{nav_why}}</a>
       <a href="#edition-1">{{nav_ed1}}</a>
+      <a class="story" href="#why">{{nav_why}}</a>
       <a class="go" href="#tickets">{{nav_tickets}}</a>
       <a href="#faq">{{nav_faq}}</a>
     </nav>
@@ -55,6 +55,22 @@
       <h1>{{hero_h1}}</h1>
       <p class="when">{{hero_when}}</p>
       <div class="ctas"><a class="btn" href="#tickets">{{cta_list}}</a><a class="watch" href="#edition-1">{{cta_watch}} ▸</a></div>
+    </div>
+  </section>
+
+  <section class="day" id="about">
+    <div class="wrap">
+      <h2 id="day">{{d_h2}}</h2>
+      <div class="moments">
+        <figure class="moment m-reel" id="edition-1">
+          <video controls playsinline preload="none" poster="%P%img/reel-poster-v5.jpg" aria-label="{{r_video_label}}"><source src="%P%video/reel-v5.mp4" type="video/mp4"></video>
+          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>{{r_play}}</span></button>
+        </figure>
+        <figure class="moment m-boats"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption>{{m_boats}}</figcaption></figure>
+        <figure class="moment m-grill"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption>{{m_grill}}</figcaption></figure>
+        <figure class="moment m-works"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption>{{m_works}}</figcaption></figure>
+      </div>
+      <p class="credit">{{r_cap}}</p>
     </div>
   </section>
 
@@ -80,19 +96,13 @@
     </div>
   </section>
 
-  <section class="day" id="about">
+  <section class="partners" id="partners">
     <div class="wrap">
-      <h2 id="day">{{d_h2}}</h2>
-      <div class="moments">
-        <figure class="moment m-reel" id="edition-1">
-          <video controls playsinline preload="none" poster="%P%img/reel-poster-v5.jpg" aria-label="{{r_video_label}}"><source src="%P%video/reel-v5.mp4" type="video/mp4"></video>
-          <button class="play" type="button" hidden><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M9.7 7.4v9.2l7-4.6z"/></svg><span>{{r_play}}</span></button>
-        </figure>
-        <figure class="moment m-boats"><img src="%P%img/boats.jpg" alt="{{m_boats_alt}}" loading="lazy"><figcaption>{{m_boats}}</figcaption></figure>
-        <figure class="moment m-grill"><img src="%P%img/vip-grill.jpg" alt="{{m_grill_alt}}" loading="lazy"><figcaption>{{m_grill}}</figcaption></figure>
-        <figure class="moment m-works"><img src="%P%img/fireworks.jpg" alt="{{m_works_alt}}" loading="lazy"><figcaption>{{m_works}}</figcaption></figure>
+      <h2>{{p_h2}}</h2>
+      <div class="logos">
+<!--LOGOS-->
+        <p class="become">{{p_become}} <a href="mailto:sponsors@renaissance.rodeo">sponsors@renaissance.rodeo</a></p>
       </div>
-      <p class="credit">{{r_cap}}</p>
     </div>
   </section>
 
@@ -151,16 +161,6 @@
         <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
         <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
       </div>
-    </div>
-  </section>
-
-  <section class="partners" id="partners">
-    <div class="wrap">
-      <h2>{{p_h2}}</h2>
-      <div class="logos">
-<!--LOGOS-->
-      </div>
-      <p class="become">{{p_become}} <a href="mailto:sponsors@renaissance.rodeo">sponsors@renaissance.rodeo</a></p>
     </div>
   </section>
 
