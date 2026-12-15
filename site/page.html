@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="%P%icons/icon-512.png">
 <link rel="apple-touch-icon" href="%P%icons/apple-touch-icon.png">
 <link rel="preload" href="%P%fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="%P%css/site.css?v=16">
+<link rel="stylesheet" href="%P%css/site.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
@@ -48,13 +48,12 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <picture><source media="(min-width: 761px)" srcset="%P%img/hero-wide-poster.jpg"><img class="poster" src="%P%img/hero-phone-poster.jpg" alt="" fetchpriority="high"></picture>
-    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="%P%video/hero-wide.mp4" data-phone="%P%video/hero-phone.mp4" hidden></video>
+    <picture><source media="(min-width: 761px)" srcset="%P%img/hero-wide-poster-v2.jpg"><img class="poster" src="%P%img/hero-phone-poster.jpg" alt="" fetchpriority="high"></picture>
+    <video class="poster" muted loop playsinline preload="none" aria-hidden="true" data-wide="%P%video/hero-wide-v2.mp4" data-phone="%P%video/hero-phone.mp4" hidden></video>
     <div class="wrap">
       <img class="logo" src="%P%img/rodeo-logo.png" alt="{{logo_alt}}">
-      <p class="eyebrow" style="color:#F0C987">{{hero_eyebrow}}</p>
       <h1>{{hero_h1}}</h1>
-      <p class="sub">{{hero_sub}}</p>
+      <p class="when">{{hero_when}}</p>
       <div class="ctas"><a class="btn" href="#tickets">{{cta_list}}</a><a class="watch" href="#edition-1">{{cta_watch}} ▸</a></div>
     </div>
   </section>
@@ -208,7 +207,7 @@
 </dialog>
 
 <script type="application/json" id="signup-i18n">%I18N%</script>
-<script src="%P%js/site.js?v=3" defer></script>
+<script src="%P%js/site.js?v=4" defer></script>
 <script src="/signup.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>

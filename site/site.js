@@ -10,6 +10,11 @@
     v.addEventListener('playing', function () { v.hidden = false; }, {once: true});
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
+  // The top bar is see-through, without the name, until the big logo has scrolled away (without this script it is always solid).
+  var logo = document.querySelector('.hero .logo'), bar = document.querySelector('.bar');
+  if (logo && bar && window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { bar.classList.toggle('at-top', e[e.length - 1].isIntersecting); }, {rootMargin: '-84px 0px 0px 0px'}).observe(logo);
+  }
   // Footer names open the team card.
   var dlg = document.getElementById('team');
   if (dlg && dlg.showModal) {

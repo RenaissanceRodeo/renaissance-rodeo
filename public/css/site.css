@@ -331,3 +331,23 @@ footer .social a:first-child { margin-left: -10px; }
 .tier .price dd { margin: 4px 0 0; color: #B9C3D6; font-size: .82rem; }
 .tier.vip .price dt { color: #F0C987; }
 @media (max-width: 760px) { .tier .price dt { font-size: 1.6rem; } .tier .price { margin-top: 10px; } .tier ul { margin-top: 12px; padding-top: 10px; } .tier li { font-size: .92rem; margin-top: 5px; } }
+
+/* Header (2026-12-15): the logo is the headline, the h1 is a quiet gold line under it, the date has its own line. The top
+   bar lies over the video: see-through and without the name while the logo is in view (.at-top, set by site.js), solid after. */
+.bar { position: fixed; left: 0; right: 0; transition: background-color .2s; }
+.bar .brand { transition: opacity .2s; }
+.bar.at-top { background: transparent; backdrop-filter: none; }
+.bar.at-top .brand { opacity: 0; visibility: hidden; }
+.hero .poster { opacity: .85; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 130px; z-index: 1; background: linear-gradient(rgba(20,33,57,.75), rgba(20,33,57,0)); }
+.hero::after { background: linear-gradient(90deg, rgba(20,33,57,.92) 0%, rgba(20,33,57,.72) 45%, rgba(20,33,57,.08) 100%); }
+.hero .wrap { padding-top: clamp(140px, 13vw, 190px); padding-bottom: clamp(72px, 8vw, 110px); }
+.hero .logo { height: clamp(150px, 17vw, 230px); margin-bottom: 28px; }
+.hero h1 { font-family: var(--label); font-weight: 600; font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.15; max-width: none; color: #F0C987; }
+.hero .when { margin-top: 10px; font-family: var(--label); font-weight: 600; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.3; color: #fff; }
+.hero .ctas { margin-top: 30px; }
+@media (max-width: 760px) {
+  .hero::after { background: linear-gradient(180deg, rgba(20,33,57,.35) 0%, rgba(20,33,57,.5) 50%, rgba(20,33,57,.6) 100%); }
+  .hero .wrap { padding-top: 124px; padding-bottom: 52px; }
+  .hero .logo { height: auto; width: min(100%, 290px); margin-bottom: 24px; }
+}
