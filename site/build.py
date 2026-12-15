@@ -121,7 +121,7 @@ S = {
                  'Se están organizando shuttles desde San Salvador al lago y de regreso. Horarios y puntos de salida se anuncian con las entradas.'),
  'g_maps': ('Google Maps', 'Google Maps'), 'g_waze': ('Waze', 'Waze'),
  'p_eyebrow': ('Partners', 'Aliados'), 'p_h2': ('Partners of the first edition', 'Aliados de la primera edición'),
- 'p_become': ('<span>Want your brand on edition 2?</span> <span>One brand per moment:</span>', '<span>¿Quieren su marca en la edición 2?</span> <span>Una marca por momento:</span>'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
+ 'p_become': ('Want your brand on edition 2?', '¿Quieren su marca en la edición 2?'), 'p_mail': ('sponsors@renaissance.rodeo', 'sponsors@renaissance.rodeo'),
  'p_write': ('Write to us', 'Escríbannos'),
  'a_eyebrow': ('Who we are', 'Quiénes somos'), 'a_h2': ('Built by ranchers and Bitcoiners in El Salvador.', 'Hecho por ganaderos y bitcoiners en El Salvador.'),
  'a_lead': ("The rodeo celebrates the men and women behind the country's cowboy culture, and brings locals and visitors together around it.",
