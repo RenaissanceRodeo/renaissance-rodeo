@@ -267,6 +267,8 @@ footer .social a:first-child { margin-left: -10px; }
 /* After edition 1, in their words: three guest quotes under "Why a rodeo", same navy band. Swipe row on phones, like The day. */
 .why:has(+ .voices) { padding-bottom: clamp(32px, 4vw, 48px); }
 .voices { background: var(--navy); color: #fff; padding: 0 0 clamp(56px, 7vw, 96px); }
+/* The two navy bands overlap by 1px: on some phones they end on a fraction of a pixel and a thin light line showed between them. */
+.why + .voices { margin-top: -1px; }
 .voices .wrap > .eyebrow { color: #F0C987; margin-bottom: 16px; }
 .vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .voice { margin: 0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 6px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 14px; }
