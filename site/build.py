@@ -21,9 +21,9 @@ OUT = os.path.join(ROOT, 'public')
 SITE = 'https://renaissance.rodeo/'
 
 S = {
- 'title': ('Renaissance Rodeo 2027 · Rodeo in El Salvador · Sunday 31 January, Apulo, Lake Ilopango', 'Renaissance Rodeo 2027 · Rodeo en El Salvador · Domingo 31 de enero, Apulo, Ilopango'),
- 'desc': ('A Salvadoran rodeo in Apulo, Lake Ilopango, on Sunday 31 January 2027, the day after Plan ₿ Forum. Bull riding, the fire ring, a farmers market, cumbia and barbecue.',
-          'Rodeo salvadoreño en Apulo, Lago de Ilopango, el domingo 31 de enero de 2027. Monta de toros, jaripeo, anillo de fuego, mercado de productores, cumbia y parrilla. Plan familiar de domingo.'),
+ 'title': ('Renaissance Rodeo · Sunday 31 January 2027 · Lake Ilopango, El Salvador', 'Renaissance Rodeo · Domingo 31 de enero de 2027 · Lago de Ilopango, El Salvador'),
+ 'desc': ('Bull riding, cumbia and barbecue by the lake. Salvadoran families and visitors from around the world in the same stands. Gates open at 2 PM.',
+          'Monta de toros, cumbia y carne asada junto al lago. Un rodeo salvadoreño para toda la familia, el domingo 31 de enero. Abrimos a las 2 PM.'),
  'skip': ('Skip to content', 'Saltar al contenido'),
  'nav_ed2': ('The event', 'El evento'), 'nav_faq': ('Questions', 'Preguntas'), 'nav_tickets': ('Tickets', 'Entradas'), 'nav_there': ('Getting there', 'Cómo llegar'),
  'nav_why': ('The story', 'La historia'), 'nav_ed1': ('Edition 1', 'Edición 1'), 'nav_partners': ('Questions', 'Preguntas'),
@@ -186,7 +186,10 @@ def render(lang):
         team.append(f'    <div class="person" id="tm-{k}">{pic}<div><h3>{name}</h3><span class="role">{{{{tm_{k}_r}}}}</span><p>{{{{tm_{k}_p}}}}</p></div></div>')
     links = [f'<a href="#team" data-person="tm-{k}">{name.split()[0]}</a>' for k, name, _ in TEAM]
     links = ', '.join(links[:-1]) + ' {{ft_and}} ' + links[-1]
-    html = TEMPLATE.replace('<!--LOGOS-->', logos).replace('<!--TEAM-->', '\n'.join(team)).replace('<!--TEAMLINKS-->', links)
+    # The 'Want your brand' box fills the places left on the last row of logos: 3 columns on phones, 4 from 600px, 5 from 760px.
+    n = len(PARTNERS)
+    become = f'<p class="become c3-{3 - n % 3} c4-{4 - n % 4} c5-{5 - n % 5}">'
+    html = TEMPLATE.replace('<p class="become">', become).replace('<!--LOGOS-->', logos).replace('<!--TEAM-->', '\n'.join(team)).replace('<!--TEAMLINKS-->', links)
     i18n = open(os.path.join(SRC, f'signup-i18n-{lang}.json'), encoding='utf-8').read()
     html = (html.replace('%P%', P).replace('%LANG%', lang).replace('%VENUE%', VENUE).replace('%I18N%', i18n.replace('<', '\\u003c'))
                 .replace('%SELF%', SITE + ('' if lang == 'en' else 'es/')).replace('%OTHER%', SITE + ('es/' if lang == 'en' else ''))

@@ -361,14 +361,12 @@ footer .social a:first-child { margin-left: -10px; }
 }
 @keyframes gleam { 0%, 80% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 /* Partners: the invitation to sponsor is the last thing in the grid. On computers the logos are bigger, five to a row, and it is a box that fills the two places left after 13 logos. */
-.logos .become { grid-column: 1 / -1; margin-top: 10px; }
 @media (min-width: 1000px) {
   .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
   .tile { height: 112px; padding: 16px 20px; }
   .tile img { max-height: 72px; }
   .tile .word { font-size: 1.15rem; }
-  .logos .become { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; margin: 0; padding: 8px 24px; background: var(--navy); color: #fff; border-radius: 0; line-height: 1.4; }
-  .logos .become a { color: #F0C987; }
+  .logos .become { padding: 8px 24px; font-size: 1.05rem; }
 }
 /* Very small phones: the header line and both links each stay on one line. */
 @media (max-width: 359px) {
@@ -379,3 +377,21 @@ footer .social a:first-child { margin-left: -10px; }
 }
 /* Small phones: four links do not fit, and the story is the one to go. */
 @media (max-width: 385px) { .bar nav .story { display: none; } }
+
+/* Partners: 3 logos a row on phones, 4 from 600px, 5 from 760px. The 'Want your brand on edition 2?' box takes the places
+   left on the last row (classes c3-N, c4-N, c5-N are set by build.py from the number of partners). A dashed outline, like an empty place for a logo. */
+.logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.logos .become { margin: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 12px; min-height: 60px;
+  background: #fff; border: 2px dashed #B9AE97; color: var(--navy); line-height: 1.3; font-size: .8rem; text-wrap: balance; }
+.logos .become a { color: var(--navy); white-space: nowrap; }
+.logos .c3-1 { grid-column: span 1; } .logos .c3-2 { grid-column: span 2; } .logos .c3-3 { grid-column: 1 / -1; }
+@media (min-width: 600px) {
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .logos .become { font-size: .92rem; padding: 8px 18px; }
+  .logos .c4-1 { grid-column: span 1; } .logos .c4-2 { grid-column: span 2; } .logos .c4-3 { grid-column: span 3; } .logos .c4-4 { grid-column: 1 / -1; }
+}
+@media (min-width: 760px) {
+  .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .logos .c5-1 { grid-column: span 1; } .logos .c5-2 { grid-column: span 2; } .logos .c5-3 { grid-column: span 3; } .logos .c5-4 { grid-column: span 4; } .logos .c5-5 { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) { .logos .become { font-size: 1.1rem; padding: 10px 26px; } }
