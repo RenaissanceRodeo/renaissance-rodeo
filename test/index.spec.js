@@ -932,6 +932,21 @@ describe('static pages', () => {
     expect(sitemap).toContain('<loc>https://renaissance.rodeo/es/</loc>');
   });
 
+  it('names the Rodeo\'s Nostr account, readable from any site and without a redirect', async () => {
+    const res = await call(new Request(`${ORIGIN}/.well-known/nostr.json?name=_`));
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toMatch(/^application\/json/);
+    expect(res.headers.get('access-control-allow-origin')).toBe('*');
+    const { names, relays } = await res.json();
+    expect(names._).toMatch(/^[0-9a-f]{64}$/);
+    expect(relays[names._].every((r) => r.startsWith('wss://'))).toBe(true);
+
+    // Only that file is open to other sites: the pages are not.
+    const page = await call(new Request(`${ORIGIN}/`));
+    expect(page.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
   it('answers an unknown path with 404 and the 404 page', async () => {
     const page = await (await call(new Request(`${ORIGIN}/404.html`))).text();
     const res = await call(new Request(`${ORIGIN}/nope`));

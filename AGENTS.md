@@ -45,6 +45,7 @@ write nginx, cron or systemd files, and do not look for the old claw repositorie
 | `public/img/`, `video/`, `fonts/`, `icons/` | pictures, the two header videos and the reel, self-hosted fonts, icons: plain files |
 | `public/signup.js` | the signup form script (Turnstile callbacks, posting to `/api/subscribe`) |
 | `public/_headers`, `_redirects`, `404.html` | headers + CSP, old addresses, the 404 page |
+| `public/.well-known/nostr.json` | the Rodeo's verified name on Nostr (README, "Nostr name") |
 | `src/index.js`, `src/range.js` | the Worker: the newsletter signup API, and byte ranges for video |
 | `test/index.spec.js`, `test/range.node.mjs` | the tests for the Worker; the page rules are in `site/check.py` |
 
@@ -90,3 +91,4 @@ write nginx, cron or systemd files, and do not look for the old claw repositorie
 - The rules themselves: fixing `site/check.py` or a test to match a deliberate content change is fine; weakening a rule
   (a wider `LINK_HOSTS`, a dropped check, a looser CSP) is a security decision.
 - The Turnstile sitekey in `site/page.html`, and anything about the listmonk list.
+- `public/.well-known/nostr.json`: whoever's key is in it carries the name renaissance.rodeo on Nostr.

@@ -1,0 +1,11 @@
+{
+  "names": {
+    "_": "2d8004c496282b461ce919fba60cb4ee8ef26ccc78aa6ca11df259937bc10900"
+  },
+  "relays": {
+    "2d8004c496282b461ce919fba60cb4ee8ef26ccc78aa6ca11df259937bc10900": [
+      "wss://relay.primal.net",
+      "wss://relay.ditto.pub"
+    ]
+  }
+}

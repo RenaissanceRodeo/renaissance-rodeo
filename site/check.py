@@ -14,8 +14,11 @@ from urllib.parse import unquote, urlsplit
 SITE = 'https://renaissance.rodeo/'
 TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
 # Outbound links are fine, but only to these hosts. To link somewhere new, add the host here in the same commit.
-LINK_HOSTS = {'x.com', 'www.instagram.com', 'www.google.com', 'waze.com'}
+LINK_HOSTS = {'x.com', 'www.instagram.com', 'njump.me', 'www.google.com', 'waze.com'}
 SIGNUP_JS = '/signup.js'
+# The Rodeo's Nostr account: one key, in the two spellings Nostr uses (README, "Nostr name").
+NOSTR_NPUB = 'npub19kqqf3yk9q45v88fr8a6vr95a680ymxv0z4xegga7fvex77ppyqqunac64'
+NOSTR_HEX = '2d8004c496282b461ce919fba60cb4ee8ef26ccc78aa6ca11df259937bc10900'
 MAX_FILE = 25 * 1024 * 1024  # Cloudflare's static-asset limit, per file
 PAGES = {'index.html': ('en', ''), 'es/index.html': ('es', 'es/')}
 REDIRECT_STATUS = {'301', '302', '307', '308'}
@@ -167,7 +170,7 @@ def lint(public_dir, generated):
         if metas.get('twitter:site') != '@rodeo_sv':
             problems.append(f'{where}: twitter:site should be @rodeo_sv')
         hrefs = [a.get('href', '') for t, a in page.tags if t == 'a']
-        for needed in ('https://x.com/rodeo_sv', 'https://www.instagram.com/rodeo_sv'):
+        for needed in ('https://x.com/rodeo_sv', 'https://www.instagram.com/rodeo_sv', f'https://njump.me/{NOSTR_NPUB}'):
             if needed not in hrefs:
                 problems.append(f'{where}: no link to {needed}')
 
@@ -281,7 +284,20 @@ def lint(public_dir, generated):
                 problems.append(f'{os.path.relpath(path, public_dir)} is {os.path.getsize(path) // 1048576} MiB; Cloudflare serves files under 25 MiB')
 
     problems += _lint_redirects(public_dir, exists, generated)
+    problems += _lint_nostr_name(public_dir)
     return problems
+
+
+def _lint_nostr_name(public_dir):
+    """The name renaissance.rodeo on Nostr belongs to the account the footer links to, not to a look-alike."""
+    try:
+        with open(os.path.join(public_dir, '.well-known', 'nostr.json'), encoding='utf-8') as f:
+            holder = json.load(f)['names'].get('_')
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        return ['.well-known/nostr.json is missing or broken: Nostr apps stop showing renaissance.rodeo as the verified name']
+    if holder != NOSTR_HEX:
+        return ['.well-known/nostr.json gives the name "_" to another key than the account in the footer (NOSTR_HEX in site/check.py)']
+    return []
 
 
 def _lint_redirects(public_dir, exists, generated):
