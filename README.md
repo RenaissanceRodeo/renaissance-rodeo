@@ -24,7 +24,7 @@ The partner and sponsor pages are a different repository, `RenaissanceRodeo/rena
 | `GET /about`, `/tickets`, `/location`, `/sponsors`, `/team` and their other spellings, in English and under `/es/` | 301 to the matching section of `/` or `/es/` (`public/_redirects`, see *Old addresses*) |
 | `GET /*.mp4` | `src/range.js` through `src/index.js`: the file from the asset layer, with byte ranges answered (see *Video ranges*) |
 | `POST /api/subscribe` | `src/index.js`: same-origin → per-IP rate limit (5/60 s, `SUBSCRIBE_LIMIT`, fails open) → 4 KB size cap → honeypot (`rr_ref`) → Turnstile siteverify (fails closed) → email normalise → listmonk `POST /api/subscribers` → `{ok:true}` |
-| everything else | `public/*` via the Worker's `ASSETS` binding (`css/`, `js/`, `img/`, `video/`, `fonts/`, `icons/`, `signup.js`, `robots.txt`, `sitemap.xml`); unknown paths get `public/404.html` |
+| everything else | `public/*` via the Worker's `ASSETS` binding (`css/`, `js/`, `img/`, `video/`, `fonts/`, `icons/`, `signup.js`, `robots.txt`, `sitemap.xml`, `.well-known/nostr.json`); unknown paths get `public/404.html` |
 
 Static files never reach the Worker code, so their headers come from `public/_headers`; API, video and
 404 responses get `SECURITY_HEADERS` from `src/index.js`. The two must stay byte-identical (tested).
@@ -138,6 +138,15 @@ sends every old address, with its `/` and `.html` spellings and the aliases `/te
 `/about` and `/team` → `/#about`, `/tickets` → `/#tickets`, `/location` and the aliases → `/#getting-there`, `/sponsors` →
 `/#partners`, and the `/es/` versions → `/es/#…`. `site/check.py` refuses a source listed twice, a destination that redirects
 again and an anchor with no section; `test/index.spec.js` pins where each old address lands.
+
+### Nostr name
+
+The Rodeo's Nostr account is `npub19kqqf3yk9q45v88fr8a6vr95a680ymxv0z4xegga7fvex77ppyqqunac64`. `public/.well-known/nostr.json`
+gives that account the name `_@renaissance.rodeo`, which Nostr apps show as plain "renaissance.rodeo" with a check mark
+([NIP-05](https://github.com/nostr-protocol/nips/blob/master/05.md)). The apps fetch the file from their own sites, so
+`public/_headers` opens it, and only it, to every origin; it must answer directly, never with a redirect. The footer's Nostr
+icon opens the account's page on njump.me, which needs no app. `site/check.py` refuses a footer link to any other account than
+the one in the file.
 
 ## listmonk
 
@@ -430,6 +439,7 @@ Cutover checklist (done 2026-09-21; kept for any future domain move):
 
 The WOFF2 files are self-hosted from `public/fonts/` and declared in `site/fonts.css`. Nothing loads from Google Fonts or any
 other host: the CSP allows `font-src 'self'` only. The wordmark inside the logo image is part of the image, not an installed font.
+The Nostr icon in the footer comes from [nostr-logo](https://github.com/mbarulli/nostr-logo) (CC0 1.0, no attribution needed).
 
 ## Tests
 
@@ -476,9 +486,9 @@ mistake fails *open* or fails *silently*:
 - no inline JavaScript (a JSON data block is fine), no `on…=` attributes, no `javascript:` links;
 - nothing loads from another site except the Turnstile loader; every `src`, `href`, `poster`, `data-wide`, `data-phone` and CSS
   `url()` points at a file that exists in `public/`; `og:image` is a `https://renaissance.rodeo/` address of an existing file;
-- outbound links are `https`, to a host in `LINK_HOSTS` (`x.com`, `www.instagram.com`, `www.google.com`, `waze.com`), with
+- outbound links are `https`, to a host in `LINK_HOSTS` (`x.com`, `www.instagram.com`, `njump.me`, `www.google.com`, `waze.com`), with
   `rel="noopener"`; every `#anchor` has a section; every `<img>` has an `alt`;
-- canonical and `hreflang` alternates are the production addresses; the X and Instagram links and `twitter:site` are present;
+- canonical and `hreflang` alternates are the production addresses; the X, Instagram and Nostr links and `twitter:site` are present;
 - the signup form posts to `/api/subscribe`, keeps its `email` and `rr_ref` (honeypot) inputs, one Turnstile widget with a sitekey
   that is the same on both pages and never a Cloudflare test key (`1x…`, `2x…`, `3x…`), and no widget on any other page,
   and loads `/signup.js` before the Turnstile loader (it defines the widget's callbacks);
