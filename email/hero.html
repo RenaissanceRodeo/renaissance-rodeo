@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(../public/fonts/alfa-slab-one-400.woff2)}@font-face{font-family:C;src:url(../public/fonts/barlow-condensed-700.woff2)}
+html,body{margin:0;width:1200px;height:800px;overflow:hidden}
+.h{position:relative;width:1200px;height:800px;background-size:cover;background-position:center}
+.g{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(rgba(14,24,42,0),rgba(14,24,42,.55) 45%,rgba(14,24,42,.92))}
+.t{position:absolute;left:72px;right:72px;bottom:64px;color:#F8F4EC}
+.k{font:700 46px C;letter-spacing:.12em;text-transform:uppercase;color:#F0C987;margin-bottom:14px}
+.n{font:400 104px/1.0 A;letter-spacing:.005em;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.top .g{top:0;bottom:auto;background:linear-gradient(rgba(14,24,42,.92),rgba(14,24,42,.55) 55%,rgba(14,24,42,0))}.top .t{top:60px;bottom:auto}</style></head><body><div class="h" id="h"><div class="g"></div><div class="t"><div class="k" id="k"></div><div class="n" id="n"></div></div></div>
+<script>const q=new URLSearchParams(location.search);h.style.backgroundImage=`url(${q.get('img')})`;k.textContent=q.get('k');n.innerHTML=q.get('n');
+if(q.get('top')==='true')h.classList.add('top');if(q.get('pos'))h.style.backgroundPosition=q.get('pos');</script></body></html>

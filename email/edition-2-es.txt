@@ -1,19 +1,24 @@
 Renaissance Rodeo vuelve
 
-Estás en nuestra lista, así que te enteras primero: la segunda edición es el domingo 31 de enero de 2027, y las entradas salen para la lista antes que para nadie.
+Estás en nuestra lista, así que te enteras primero: la edición 2 es el domingo 31 de enero de 2027, a la orilla del Lago de Ilopango.
 
-Domingo 31 de enero de 2027 · desde las 2 PM
-Apulo, Lago de Ilopango, el día después del Plan ₿ Forum.
+Domingo 31 de enero · De 2 PM a la noche
+Apulo, Lago de Ilopango · Tras Plan ₿ Forum
 
-Monta de toros, el Anillo de Fuego y pólvora sobre el lago. El Bitcoin Farmers Market, pupusas, música en vivo y cumbia hasta la noche.
+Monta de toros, el Anillo de Fuego y pólvora sobre el agua. El Bitcoin Farmers Market, pupusas, música en vivo y cumbia hasta la noche.
 
-Agrégalo a tu calendario: https://renaissance.rodeo/rodeo-2027.ics
+Las entradas salen primero para la lista, antes que para nadie más. Atento a tu correo.
+
+Agregar a mi calendario: https://renaissance.rodeo/rodeo-2027.ics
 Ver lo que viene: https://renaissance.rodeo/es/
 
-Trae botas y sombrero. ¿Preguntas? Responde a este correo, lo lee una persona.
+Trae botas y sombrero.
+
+¿Preguntas? Solo responde. Una persona real lee cada correo.
 
 Nos vemos en el rodeo,
 James, Francis y Cam
 
 --
-Recibes esto porque te uniste a la lista de Renaissance Rodeo, o compraste una entrada de la primera edición (la compra te agregó a la lista). Darte de baja: {{ UnsubscribeURL }}
+Instagram: https://www.instagram.com/rodeo_sv · X: https://x.com/rodeo_sv
+Recibes este correo porque te uniste a la lista de Renaissance Rodeo, o compraste una entrada de la edición 1 (la compra te agregó a la lista). Darte de baja: {{ UnsubscribeURL }}
