@@ -220,6 +220,7 @@ footer .social { display: flex; align-items: center; gap: 6px; }
 footer .social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -8px 0; border-radius: 50%; color: #fff; }
 footer .social a:hover { color: #F0C987; background: rgba(255,255,255,.08); }
 footer .social svg { width: 20px; height: 20px; }
+footer .social a .ico-nostr { margin: 0; color: inherit; width: 24px; height: 24px; background: currentColor; -webkit-mask: url(../icons/nostr-ostrich.png) center / contain no-repeat; mask: url(../icons/nostr-ostrich.png) center / contain no-repeat; }
 footer .social span { margin-left: 4px; color: #C9D2E2; }
 footer .social a:first-child { margin-left: -10px; }
 

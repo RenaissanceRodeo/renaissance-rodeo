@@ -37,6 +37,7 @@ S = {
  'q7': ('Is there VIP?', '¿Hay zona VIP?'), 'a7': ('Yes, with limited places: an exclusive lunch and a boat ride on the lake before the gates open, a shaded area with the best view of the arena, grilled meat and drinks included all day, and the edition\'s cowboy hat. It costs $210 per person.', 'Sí, con lugares limitados: un almuerzo exclusivo y un paseo en lancha por el lago antes de abrir las puertas, una zona con sombra y la mejor vista de la arena, carne a la parrilla y bebidas incluidas todo el día, y el sombrero vaquero de la edición. Cuesta $210 por persona.'),
  'soc_x': ('Renaissance Rodeo on X', 'Renaissance Rodeo en X'), 'soc_ig': ('Renaissance Rodeo on Instagram', 'Renaissance Rodeo en Instagram'),
  'soc_nostr': ('Renaissance Rodeo on Nostr', 'Renaissance Rodeo en Nostr'),
+ 'soc_gh': ('Renaissance Rodeo on GitHub', 'Renaissance Rodeo en GitHub'),
  'ft_made': ('Made in El Salvador by', 'Hecho en El Salvador por'), 'ft_and': ('and', 'y'), 'tm_close': ('Close', 'Cerrar'),
  'logo_alt': ('Renaissance Rodeo', 'Renaissance Rodeo'),
  'f_eyebrow': ('The event', 'El evento'),
