@@ -216,11 +216,14 @@ footer .crew a:hover { color: #F0C987; }
 .team-modal .person h3 { font-size: 1.1rem; }
 .team-modal .person .role { font-family: var(--label); font-weight: 600; color: var(--red); font-size: .95rem; }
 .team-modal .person p { color: var(--mute); font-size: .95rem; margin-top: 2px; }
-footer .social { display: flex; align-items: center; gap: 6px; }
-footer .social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -8px 0; border-radius: 50%; color: #fff; }
+footer .social { display: flex; align-items: center; gap: 2px; }
+footer .social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 40px; margin: -8px 0; border-radius: 50%; color: #fff; }
 footer .social a:hover { color: #F0C987; background: rgba(255,255,255,.08); }
-footer .social svg { width: 20px; height: 20px; }
-footer .social span { margin-left: 4px; color: #C9D2E2; }
+footer .social svg { width: 19px; height: 19px; }
+footer .social a[href*="x.com"] svg { width: 21px; height: 21px; margin-right: 1px; }
+footer .social a[href*="instagram"] svg { width: 18px; height: 18px; }
+footer .social a .ico-nostr { margin: 0; color: inherit; width: 22px; height: 22px; background: currentColor; -webkit-mask: url(../icons/nostr-ostrich.png) center / contain no-repeat; mask: url(../icons/nostr-ostrich.png) center / contain no-repeat; }
+footer .social span { margin-left: 6px; color: #C9D2E2; font-size: 1.05rem; letter-spacing: .01em; position: relative; top: -1px; }
 footer .social a:first-child { margin-left: -10px; }
 
 /* Signup: lighter. The label stays for screen readers, the message line only takes room once it has text. */

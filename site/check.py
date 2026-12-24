@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 SITE = 'https://renaissance.rodeo/'
 TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
 # Outbound links are fine, but only to these hosts. To link somewhere new, add the host here in the same commit.
-LINK_HOSTS = {'x.com', 'www.instagram.com', 'njump.me', 'www.google.com', 'waze.com'}
+LINK_HOSTS = {'x.com', 'www.instagram.com', 'njump.me', 'github.com', 'www.google.com', 'waze.com'}
 SIGNUP_JS = '/signup.js'
 # The Rodeo's Nostr account: one key, in the two spellings Nostr uses (README, "Nostr name").
 NOSTR_NPUB = 'npub19kqqf3yk9q45v88fr8a6vr95a680ymxv0z4xegga7fvex77ppyqqunac64'
