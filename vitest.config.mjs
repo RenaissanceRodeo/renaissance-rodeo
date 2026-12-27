@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
-import { cloudflareTest } from '@cloudflare/vitest-pool-workers';
+import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { unstable_readConfig } from 'wrangler';
 
 // The static-asset layer sends the CSP written in public/_headers; the Worker
@@ -62,11 +62,10 @@ export default defineConfig({
       singleWorker: true,
       wrangler: { configPath: './wrangler.jsonc' },
       miniflare: {
-        // wrangler.jsonc pins 2026-09-20; the workerd bundled inside
-        // vitest-pool-workers refuses dates newer than it knows. Tests run one
-        // compatibility window behind production. Raise this to match
-        // wrangler.jsonc as soon as the pool ships a newer runtime.
-        compatibilityDate: '2026-08-22',
+        // The same date as wrangler.jsonc, so the tests run like production. The
+        // workerd inside the plugin refuses dates newer than it knows: when
+        // wrangler.jsonc gets a newer date, update the plugin first.
+        compatibilityDate: '2026-09-20',
         // No real credentials here, ever: several tests exist to prove the
         // Worker refuses to run when a secret is missing, so secrets are set
         // per test. Everything below is a string, parsed on the test side.
