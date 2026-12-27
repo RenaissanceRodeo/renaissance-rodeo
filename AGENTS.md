@@ -39,9 +39,10 @@ write nginx, cron or systemd files, and do not look for the old claw repositorie
 | `site/build.py` | **every visible string** in English and Spanish (the `S` dict), the partner list (`PARTNERS`), the team (`TEAM`), the venue link, and the build |
 | `site/page.html` | the template for both languages: `{{key}}` is a string from `S`, `%P%` a path prefix |
 | `site/site.css`, `site/fonts.css`, `site/site.js` | the styles and the small script (header video) |
+| `site/count.js`, `site/counts.json` | the visitor count without names or cookies, and the list of what it counts (README, "Visitor count") |
 | `site/signup-i18n-en.json`, `-es.json` | the signup messages `public/signup.js` shows |
 | `site/check.py` | the rules the generated site must follow (run by `npm test`) |
-| `public/index.html`, `public/es/index.html`, `css/site.css`, `js/site.js`, `robots.txt`, `sitemap.xml` | **generated** by `npm run build`; never edit by hand |
+| `public/index.html`, `public/es/index.html`, `css/site.css`, `js/site.js`, `js/count.js`, `n/*.txt`, `robots.txt`, `sitemap.xml` | **generated** by `npm run build`; never edit by hand |
 | `public/img/`, `video/`, `fonts/`, `icons/` | pictures, the two header videos and the reel, self-hosted fonts, icons: plain files |
 | `public/signup.js` | the signup form script (Turnstile callbacks, posting to `/api/subscribe`) |
 | `public/_headers`, `_redirects`, `404.html` | headers + CSP, old addresses, the 404 page |

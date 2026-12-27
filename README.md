@@ -498,6 +498,18 @@ mistake fails *open* or fails *silently*:
 The test runtime pins an older `compatibilityDate` than `wrangler.jsonc` because the `workerd`
 bundled with the pool refuses newer dates; see the comment in `vitest.config.mjs`.
 
+## Visitor count
+
+`site/count.js` counts how many visits do a thing: come from Instagram, see the tickets, join the email list. There are no
+names, no cookies and nothing stored on the visitor's phone, and no other company is asked. Each thing has a tiny file in
+`public/n/` (for example `n/list-ok.txt`); the page asks for it once in a visit, and Cloudflare's own statistics say how often
+it was asked for. Not counted: visitors with "Do Not Track" or Global Privacy Control, robots, and our own visits with `?team`.
+Links in posts can say where they are: `https://renaissance.rodeo/?from=whatsapp`.
+
+To count something new, add its name to `site/counts.json`, call `count('name')` in `site/count.js`, raise its `?v=` in
+`site/page.html`, and run `npm run build`: the build writes the tiny file. The language link carries what was already counted
+in `?v=`, so English and Spanish together stay one visit.
+
 ## CSP
 
 `style-src` carries `'unsafe-inline'` **for now**. Turnstile's widget injects styles, and the safe
