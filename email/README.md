@@ -68,7 +68,7 @@ in `email/photos/`; `make-heroes.mjs` shows how, with Playwright), save as JPEG 
 | – | `welcome-*` | after each signup (Cam: transactional or weekly) | You're on the list · Renaissance Rodeo, 31 January / Ya estás en la lista · Renaissance Rodeo, 31 de enero | nothing |
 | 1 | `edition-2-*` | now, once, to everyone already on the list | Renaissance Rodeo is back · Sunday 31 January / Renaissance Rodeo vuelve · domingo 31 de enero | nothing |
 | 2 | `tickets-open-*` | the moment the shop opens, a few hours before the posts | Tickets are open · Renaissance Rodeo, 31 January / Ya hay entradas · Renaissance Rodeo, 31 de enero | prices still $7 / $21 / $210 / Plan ₿ free; `#tickets` has the buy button |
-| 3 | `plan-your-sunday-*` | about 21 January | Plan your Sunday · Renaissance Rodeo, 31 January / Planea tu domingo · Renaissance Rodeo, 31 de enero | **replace the two `[FILL IN]` / `[COMPLETAR]` parts** (parking and shuttles, times) |
+| 3 | `plan-your-sunday-*` | about 21 January | Plan your Sunday · Renaissance Rodeo, 31 January / Planea tu domingo · Renaissance Rodeo, 31 de enero | **replace the two `[FILL IN]` / `[COMPLETAR]` parts** (parking, times) with confirmed facts; do not send it before |
 | 4 | `last-week-*` | about 27 January | This Sunday · Renaissance Rodeo / Este domingo · Renaissance Rodeo | tickets still on sale? |
 | 5 | `thank-you-*` | 2 or 3 February | Thank you · Renaissance Rodeo / Gracias · Renaissance Rodeo | photos are up on Instagram |
 
