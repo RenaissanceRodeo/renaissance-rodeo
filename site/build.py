@@ -203,6 +203,9 @@ def generated():
     return {
         'css/site.css': css,
         'js/site.js': open(os.path.join(SRC, 'site.js'), encoding='utf-8').read(),
+        'js/count.js': open(os.path.join(SRC, 'count.js'), encoding='utf-8').read(),
+        # One tiny file for each thing the visitor count knows (site/count.js).
+        **{f'n/{c[0]}.txt': 'ok\n' for c in json.load(open(os.path.join(SRC, 'counts.json'), encoding='utf-8'))['list']},
         'index.html': render('en'),
         'es/index.html': render('es'),
         'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n',
