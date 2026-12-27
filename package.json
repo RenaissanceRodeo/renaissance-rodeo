@@ -12,8 +12,8 @@
     "secrets": "wrangler secret list"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.22.0",
-    "vitest": "^4.1.11",
-    "wrangler": "^4.0.0"
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "vitest": "^4.1.12",
+    "wrangler": "4.177.0"
   }
 }

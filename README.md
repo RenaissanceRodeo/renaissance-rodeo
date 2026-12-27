@@ -447,7 +447,7 @@ The Nostr icon in the footer comes from [nostr-logo](https://github.com/mbarulli
 npm test
 ```
 
-Runs in `workerd` via `@cloudflare/vitest-pool-workers` against the real `wrangler.jsonc`, with
+Runs in `workerd` via `@cloudflare/vitest-plugin` (the new name of `vitest-pool-workers`) against the real `wrangler.jsonc`, with
 `fetch` stubbed — no network, no credentials. The suite deliberately covers only the paths where a
 mistake fails *open* or fails *silently*:
 

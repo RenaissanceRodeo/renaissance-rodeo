@@ -82,6 +82,17 @@ write nginx, cron or systemd files, and do not look for the old claw repositorie
 8. **No prices, ticket link or "on sale" wording** until Cameron says the 2027 shop is open: the page collects email
    addresses until then.
 
+## Local tools and `npm audit`
+
+The tools in `package.json` run on our computers and at Cloudflare when it tests and deploys; visitors never get them.
+Since 27 December 2026 (with Cameron's OK) Wrangler is pinned at `4.177.0` and the Worker tests use
+`@cloudflare/vitest-plugin` `1.13.2`, the replacement of the frozen `@cloudflare/vitest-pool-workers`. Both bring the same
+Miniflare, so raise them together. After `npm ci`, `npm audit` should report 0 vulnerabilities and `npm test` should pass.
+
+- If `npm audit` warns again, stop and tell Francis. Do not run `npm audit fix`, and never with `--force`.
+- Do not change `package.json` or `package-lock.json` without asking Cameron.
+- Do not leave `npm run dev` running: it listens on every network address, port 8788.
+
 ## Do not change without asking Cameron
 
 - `wrangler.jsonc`: `routes` (a deploy takes over the hostnames it names, without asking), `name`,
