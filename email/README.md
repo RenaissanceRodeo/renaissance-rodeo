@@ -38,15 +38,18 @@ Subjects:
 
 ## "Renaissance Rodeo is back" (one-off, to everyone already on the list)
 
-`edition-2-en.html` / `.txt` and `edition-2-es.html` / `.txt`: the same look, for the people who were on the list before
+`edition-2-en.html` / `.txt` and `edition-2-es.html` / `.txt`: for the people who were on the list before
 the welcome email existed: edition 1 ticket buyers (the checkout added them), the MailerLite subscribers and the early
 site signups. They get this one instead of the welcome email ("Thanks for joining" reads oddly to someone who bought a
 ticket a year ago). Sent once, as a listmonk campaign to the EN and ES lists, so `{{ UnsubscribeURL }}` works as it is.
-The footer says why they are getting it. Photo: `public/img/bull-h.jpg`.
+The footer says why they are getting it. The invitation uses `email/invitation.html.tmpl` with bilingual copy in `make-campaigns.py`.
+The edition and date are live text. The photograph is a crop of Dylan’s P1032799 from the first rodeo.
+Verify that `https://renaissance.rodeo/img/email/apulo-rider-v1.jpg` loads before sending.
+The calendar is the primary action. The 3D tour is reserved for a separate announcement.
 
 Subjects:
-- EN: `Renaissance Rodeo is back · Sunday 31 January`
-- ES: `Renaissance Rodeo vuelve · domingo 31 de enero`
+- EN: `Renaissance Rodeo is back. Bring your boots.`
+- ES: `Vuelve Renaissance Rodeo. Traé las botas.`
 
 Whoever was already on the list when the welcome job started should not get the welcome email as well.
 
@@ -54,7 +57,7 @@ Whoever was already on the list when the welcome job started should not get the 
 
 Every email here (welcome, edition-2 and the four campaigns) is now made by `make-campaigns.py`: edit the words in it,
 then `python3 email/make-campaigns.py email`. Same rules as above (no tracking, light body, real reply address,
-`{{ UnsubscribeURL }}`). Look: navy header, a big photo with the headline in the brand fonts, a When / Where box,
+`{{ UnsubscribeURL }}`). For the other five emails: navy header, a big photo with the headline in the brand fonts, a When / Where box,
 a strip of three photos, one big red button.
 
 The headline pictures (`public/img/email/h-<email>-<lang>.jpg`) have the words baked in, in Alfa Slab One and Barlow
@@ -66,7 +69,7 @@ in `email/photos/`; `make-heroes.mjs` shows how, with Playwright), save as JPEG 
 | # | Email | When | Subject EN / ES | Before sending |
 |---|---|---|---|---|
 | – | `welcome-*` | after each signup (Cam: transactional or weekly) | You're on the list · Renaissance Rodeo, 31 January / Ya estás en la lista · Renaissance Rodeo, 31 de enero | nothing |
-| 1 | `edition-2-*` | now, once, to everyone already on the list | Renaissance Rodeo is back · Sunday 31 January / Renaissance Rodeo vuelve · domingo 31 de enero | nothing |
+| 1 | `edition-2-*` | now, once, to everyone already on the list | Renaissance Rodeo is back. Bring your boots. / Vuelve Renaissance Rodeo. Traé las botas. | verify the new photo, calendar, reply inbox and previous sends |
 | 2 | `tickets-open-*` | the moment the shop opens, a few hours before the posts | Tickets are open · Renaissance Rodeo, 31 January / Ya hay entradas · Renaissance Rodeo, 31 de enero | prices still $7 / $21 / $210 / Plan ₿ free; the park still $1.50 / $3 and $2 parking; `#tickets` has the buy button |
 | 3 | `plan-your-sunday-*` | about 21 January | Plan your Sunday · Renaissance Rodeo, 31 January / Planea tu domingo · Renaissance Rodeo, 31 de enero | **replace the two `[FILL IN]` / `[COMPLETAR]` parts** (where to park, times) with confirmed facts; check the park prices again; do not send it before |
 | 4 | `last-week-*` | about 27 January | This Sunday · Renaissance Rodeo / Este domingo · Renaissance Rodeo | tickets still on sale? |

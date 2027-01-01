@@ -2,6 +2,8 @@
 # Run from the repo root:  python3 email/make-campaigns.py email
 # Pictures live in public/img/email/ (headline pictures are made by email/hero.html, see README).
 import html, re, sys
+from pathlib import Path
+from string import Template
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'email'
 SITE = 'https://renaissance.rodeo/'
 IMG = SITE + 'img/email/'
@@ -44,19 +46,41 @@ E = {
      lead=['Gracias por unirte. Cuando salgan las entradas, te enteras primero, antes que nadie.'],
      body=['Monta de toros, el Anillo de Fuego y pólvora sobre el lago. El Bitcoin Farmers Market, pupusas, música en vivo y cumbia hasta la noche.'],
      cta=('Agregar a mi calendario', ICS), link=('Ver lo que viene', HOME['es']), ps='Trae botas y sombrero.')),
- 'edition-2': dict(hero='aerial', strip=strip('bull', 'fire', 'fireworks'), stub=True,
-  en=dict(subject='Renaissance Rodeo is back · Sunday 31 January', pre='Edition 2: Sunday 31 January 2027 on Lake Ilopango. The list hears first.',
-     k='Edition 2 · 31 January', n='Renaissance<br>Rodeo is back',
-     lead=["You're on our list, so you hear it first: edition 2 is on Sunday 31 January 2027, on the shore of Lake Ilopango."],
-     body=['Bull riding, the Fire Ring and fireworks over the water. The Bitcoin Farmers Market, pupusas, live music and cumbia into the night.',
-           'Tickets go on sale to the list before anyone else. Keep an eye on your inbox.'],
-     cta=('Add it to my calendar', ICS), link=("See what's coming", HOME['en']), ps='Bring boots and a hat.'),
-  es=dict(subject='Renaissance Rodeo vuelve · domingo 31 de enero', pre='Edición 2: domingo 31 de enero de 2027 en el Lago de Ilopango. La lista se entera primero.',
-     k='Edición 2 · 31 de enero', n='Renaissance<br>Rodeo vuelve',
-     lead=['Estás en nuestra lista, así que te enteras primero: la edición 2 es el domingo 31 de enero de 2027, a la orilla del Lago de Ilopango.'],
-     body=['Monta de toros, el Anillo de Fuego y pólvora sobre el agua. El Bitcoin Farmers Market, pupusas, música en vivo y cumbia hasta la noche.',
-           'Las entradas salen primero para la lista, antes que para nadie más. Atento a tu correo.'],
-     cta=('Agregar a mi calendario', ICS), link=('Ver lo que viene', HOME['es']), ps='Trae botas y sombrero.')),
+ 'edition-2': dict(hero=None,
+  en=dict(
+     subject='Renaissance Rodeo is back. Bring your boots.',
+     pre='Second edition · Sunday, January 31, 2027 · Lake Ilopango, El Salvador.',
+     edition='Second edition',
+     date='31 January 2027',
+     photo_alt='The crew helps a bull rider get ready in the chute',
+     title='Back in the ring',
+     lead='There’s something special about bringing bull riders, bitcoiners, Salvadoran families and visitors from around the world together on the shores of Lake Ilopango.',
+     invite='If you were at our first rodeo, we’d love to see you again. And if you missed it, come spend Sunday with us.',
+     day='Sunday, January 31, 2027',
+     gates='Gates at 2 PM',
+     place='Parque Recreativo Apulo',
+     lake='Lake Ilopango',
+     button='Save January 31',
+     notice='We’ll email when tickets go on sale.',
+     sign='See you in Apulo,',
+     ps='P.S. If you were there last time, what’s the one moment you still talk about? Hit reply and tell us.'),
+  es=dict(
+     subject='Vuelve Renaissance Rodeo. Traé las botas.',
+     pre='Segunda edición · Domingo 31 de enero de 2027 · Lago de Ilopango, El Salvador.',
+     edition='Segunda edición',
+     date='31 de enero de 2027',
+     photo_alt='El equipo ayuda al jinete a prepararse en el toril',
+     title='Volvemos al ruedo',
+     lead='Hay algo especial en reunir a jinetes, bitcoiners, familias salvadoreñas y visitantes de todo el mundo a la orilla del lago de Ilopango.',
+     invite='Si viniste al primer rodeo, nos encantaría volver a verte. Y si te lo perdiste, vení a pasar el domingo con nosotros.',
+     day='Domingo 31 de enero de 2027',
+     gates='Abrimos a las 2 de la tarde',
+     place='Parque Recreativo Apulo',
+     lake='lago de Ilopango',
+     button='Agendar el 31 de enero',
+     notice='Te avisamos cuando haya entradas.',
+     sign='Nos vemos en Apulo,',
+     ps='P. D. Si fuiste al primer rodeo, ¿qué anécdota seguís contando? Respondé este correo y contanos.')),
  'tickets-open': dict(hero='bull', strip=None, stub=True,
   en=dict(subject='Tickets are open · Renaissance Rodeo, 31 January', pre='You hear it first: tickets for Sunday 31 January are on sale.',
      k='The list gets in first', n='Tickets<br>are open',
@@ -125,7 +149,13 @@ def h(s): return html.escape(s, quote=False).replace("'", '&#x27;')
 def a(u): return html.escape(u, quote=True)
 def plain(s): return re.sub('<br>', ' ', s)
 
+INVITATION = Template(Path(__file__).with_name('invitation.html.tmpl').read_text(encoding='utf-8'))
+
 def email_html(key, lang, e, d):
+    if key == 'edition-2':
+        words = {k: h(v) for k, v in {**C[lang], **d}.items()}
+        return INVITATION.substitute(words, lang=lang, img=IMG, home=HOME[lang], ics=ICS, ig=IG, x=X)
+
     c = C[lang]; P = f'margin:0 0 18px;font:17px/1.6 {SANS};color:{INK};'
     o = [f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -187,6 +217,17 @@ def email_html(key, lang, e, d):
     return '\n'.join(o)
 
 def email_txt(key, lang, e, d):
+    if key == 'edition-2':
+        c = C[lang]
+        return '\n'.join([
+            f"Renaissance Rodeo · {d['edition']} · {d['date']}", '',
+            d['title'], '', d['lead'], '', d['invite'], '',
+            d['day'], d['gates'], f"{d['place']}, {d['lake']}", '',
+            d['button'], ICS, '', d['notice'], '', d['sign'], c['team'], '',
+            d['ps'], '', '--', f"Instagram: {IG} · X: {X}",
+            f"{c['why']} {c['unsub']}: {{{{ UnsubscribeURL }}}}", ''
+        ])
+
     c = C[lang]; L = [plain(d['n']), '']
     L += [p for x in d['lead'] for p in (x, '')]
     if e['stub']: L += [f"{c['date']} · {c['gates']}", f"{c['place']} · {c['place2']}", '']
@@ -207,6 +248,7 @@ for key, e in E.items():
         d = e[lang]
         open(f'{OUT}/{key}-{lang}.html', 'w').write(email_html(key, lang, e, d))
         open(f'{OUT}/{key}-{lang}.txt', 'w').write(email_txt(key, lang, e, d))
-        HEROES.append((f'h-{key}-{lang}.jpg', e['hero'], d['k'], d['n'], e.get('top', False)))
+        if e['hero']:
+            HEROES.append((f'h-{key}-{lang}.jpg', e['hero'], d['k'], d['n'], e.get('top', False)))
 if __name__ == '__main__' and '--heroes' in sys.argv:
     import json; print(json.dumps(HEROES, ensure_ascii=False))
