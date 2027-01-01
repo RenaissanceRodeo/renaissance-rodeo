@@ -171,7 +171,7 @@ def email_html(key, lang, e, d):
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{h(d['pre'])}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{PAPER};">
 <tr><td align="center" style="padding:20px 10px 28px;">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:{CARD};border-radius:8px;overflow:hidden;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:{CARD};border-radius:0;overflow:hidden;">
 <tr><td align="center" style="background:{NAVY};padding:22px 24px;">
 <a href="{a(HOME[lang])}" style="text-decoration:none;"><img src="{IMG}logo-white.png" width="170" alt="Renaissance Rodeo" style="display:block;width:170px;height:auto;border:0;color:#FFFFFF;font:bold 20px {SANS};"></a>
 </td></tr>
@@ -180,7 +180,7 @@ def email_html(key, lang, e, d):
     for p in d['lead']:
         o.append(f'<p style="{P}">{h(p)}</p>')
     if e['stub']:
-        o.append(f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;border:1px solid {LINE};border-radius:6px;background:#FFFFFF;">
+        o.append(f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;border:1px solid {LINE};border-radius:0;background:#FFFFFF;">
 <tr><td width="50%" valign="top" style="padding:14px 16px;border-right:1px solid {LINE};font:15px/1.45 {SANS};color:{INK};"><div style="font:bold 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{GOLD};padding-bottom:4px;">{h(c['when'])}</div><strong style="font:bold 17px/1.3 {SLAB};">{h(c['date'])}</strong><br>{h(c['gates'])}</td>
 <td width="50%" valign="top" style="padding:14px 16px;font:15px/1.45 {SANS};color:{INK};"><div style="font:bold 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{GOLD};padding-bottom:4px;">{h(c['where'])}</div><strong style="font:bold 17px/1.3 {SLAB};">{h(c['place'])}</strong><br>{h(c['place2'])}</td></tr></table>''')
     for t in d.get('tickets', []):
@@ -193,12 +193,12 @@ def email_html(key, lang, e, d):
 <tr><td style="padding:13px 0;font:16px/1.55 {SANS};color:{INK};"><div style="font:bold 11px {SANS};letter-spacing:.14em;text-transform:uppercase;color:{GOLD};padding-bottom:3px;">{h(t[0])}</div>{h(t[1])}</td></tr></table>''')
     if d.get('info'): o.append('<div style="height:22px;line-height:22px;">&nbsp;</div>')
     if e['strip']:
-        cells = ''.join(f'''<td width="33%" valign="top" style="padding:0 5px;"><img src="{IMG}{f}" width="176" alt="{h(c[lab])}" style="display:block;width:100%;height:auto;border:0;border-radius:6px;"><div style="padding-top:7px;font:bold 11px {SANS};letter-spacing:.12em;text-transform:uppercase;color:{MUTED};text-align:center;">{h(c[lab])}</div></td>''' for i, (f, lab) in enumerate(e['strip']))
+        cells = ''.join(f'''<td width="33%" valign="top" style="padding:0 5px;"><img src="{IMG}{f}" width="176" alt="{h(c[lab])}" style="display:block;width:100%;height:auto;border:0;border-radius:0;"><div style="padding-top:7px;font:bold 11px {SANS};letter-spacing:.12em;text-transform:uppercase;color:{MUTED};text-align:center;">{h(c[lab])}</div></td>''' for i, (f, lab) in enumerate(e['strip']))
         o.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:2px 0 22px;"><tr>{cells}</tr></table>')
     for p in d.get('body', []):
         o.append(f'<p style="{P}">{h(p)}</p>')
     o.append(f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 14px;"><tr>
-<td align="center" bgcolor="{RED}" style="background:{RED};border-radius:6px;"><a href="{a(d['cta'][1])}" style="display:block;padding:17px 20px;font:bold 17px {SANS};letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-decoration:none;">{h(d['cta'][0])}</a></td></tr></table>
+<td align="center" bgcolor="{RED}" style="background:{RED};border-radius:0;"><a href="{a(d['cta'][1])}" style="display:block;padding:17px 20px;font:bold 17px {SANS};letter-spacing:.06em;text-transform:uppercase;color:#FFFFFF;text-decoration:none;">{h(d['cta'][0])}</a></td></tr></table>
 <p style="margin:0 0 24px;text-align:center;font:15px {SANS};"><a href="{a(d['link'][1])}" style="color:{INK};">{h(d['link'][0])}</a></p>''')
     if d.get('ps_html'): o.append(f'<p style="{P}">{d["ps_html"]}</p>')
     elif d.get('ps'): o.append(f'<p style="{P}">{h(d["ps"])}</p>')
